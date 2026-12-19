@@ -111,26 +111,85 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  String _parseError(dynamic e) {
-    try {
-      if (e is DioException) {
-        if (e.type == DioExceptionType.connectionTimeout ||
-            e.type == DioExceptionType.receiveTimeout ||
-            e.type == DioExceptionType.connectionError) {
-          return 'Impossible de se connecter au serveur. Vérifiez votre connexion internet.';
-        }
-        final data = e.response?.data;
-        if (data == null) return 'Erreur de connexion au serveur';
-        if (data['error'] != null) return data['error'];
-        if (data['message'] != null) return data['message'];
-        if (data['errors'] != null && data['errors'] is List) {
-          final errors = data['errors'] as List;
-          return errors.map((e) => e['msg']).join('\n');
-        }
-      }
-      return 'Une erreur est survenue';
-    } catch (_) {
-      return 'Une erreur est survenue';
+  String _parseError(dynamic error) {
+    if (error is! DioException) {
+      return 'Une erreur inattendue est survenue. Réessayez.';
     }
+
+    // Dans un navigateur, une erreur réseau peut aussi venir d'un blocage CORS.
+    // Ne pas affirmer à tort que l'utilisateur n'a pas Internet.
+    switch (error.type) {
+      case DioExceptionType.connectionTimeout:
+      case DioExceptionType.sendTimeout:
+      case DioExceptionType.receiveTimeout:
+        return 'Le serveur met trop de temps à répondre. Réessayez dans quelques instants.';
+      case DioExceptionType.connectionError:
+        return 'Connexion au serveur impossible. Vérifiez votre réseau ou réessayez plus tard.';
+      case DioExceptionType.cancel:
+        return 'La demande a été annulée. Vous pouvez réessayer.';
+      case DioExceptionType.badCertificate:
+        return 'La connexion sécurisée au serveur a échoué. Réessayez plus tard.';
+      case DioExceptionType.unknown:
+      case DioExceptionType.badResponse:
+        break;
+    }
+
+    final status = error.response?.statusCode;
+    final serverMessage = _extractServerMessage(error.response?.data);
+    if (serverMessage != null) return serverMessage;
+
+    switch (status) {
+      case 400:
+        return 'Certaines informations sont invalides. Vérifiez votre saisie.';
+      case 401:
+        return 'Identifiants incorrects. Vérifiez votre adresse e-mail et votre mot de passe.';
+      case 403:
+        return 'Vous n’êtes pas autorisé à effectuer cette action.';
+      case 404:
+        return 'Le service demandé est introuvable.';
+      case 409:
+        return 'Ce compte existe déjà ou cette opération est en conflit.';
+      case 422:
+        return 'Les informations fournies ne sont pas valides.';
+      case 429:
+        return 'Trop de tentatives. Patientez un peu avant de réessayer.';
+      case 500:
+      case 502:
+      case 503:
+      case 504:
+        return 'Le serveur rencontre un problème temporaire. Réessayez plus tard.';
+      default:
+        return status == null
+            ? 'Impossible de joindre le serveur. Vérifiez votre connexion ou réessayez plus tard.'
+            : 'Une erreur est survenue (code $status). Réessayez.';
+    }
+  }
+
+  String? _extractServerMessage(dynamic data) {
+    if (data is! Map) return null;
+
+    for (final key in ['message', 'error']) {
+      final value = data[key];
+      if (value is String && value.trim().isNotEmpty) {
+        return value.trim();
+      }
+    }
+
+    final errors = data['errors'];
+    if (errors is List) {
+      final messages = errors
+          .map((item) {
+            if (item is Map) {
+              final message = item['msg'] ?? item['message'];
+              return message is String ? message.trim() : '';
+            }
+            return item is String ? item.trim() : '';
+          })
+          .where((message) => message.isNotEmpty)
+          .toList();
+      if (messages.isNotEmpty) return messages.join('\\n');
+    }
+
+    return null;
   }
 }
