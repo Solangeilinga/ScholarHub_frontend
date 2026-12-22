@@ -20,11 +20,22 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _nameCtrl;
   late TextEditingController _bioCtrl;
+  final _recoveryAnswerCtrl = TextEditingController();
+  String? _recoveryQuestion;
   String? _country;
   String? _level;
   List<String> _fields = [];
   List<String> _languages = [];
   bool _loading = false;
+  bool _savingRecovery = false;
+
+  static const _recoveryQuestions = [
+    'Quelle est votre ville natale ?',
+    'Quel est le nom de votre première école ?',
+    'Quel était votre surnom pendant l’enfance ?',
+    'Quel est le prénom de votre meilleur ami d’enfance ?',
+    'Quel était le prénom de votre professeur préféré ?',
+  ];
 
   static const _levelCodes = [
     'BEPC',
@@ -63,6 +74,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     if (state is AuthAuthenticatedState) {
       _nameCtrl = TextEditingController(text: state.user['name'] ?? '');
       _bioCtrl = TextEditingController(text: state.user['bio'] ?? '');
+      _recoveryQuestion = state.user['recoveryQuestion'] as String?;
       _country = normalizeCountryCode(state.user['country']?.toString());
       _level = normalizeLevelCode(state.user['level']?.toString());
       _fields = List<String>.from(state.user['fields'] ?? [])
@@ -78,6 +90,50 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     } else {
       _nameCtrl = TextEditingController();
       _bioCtrl = TextEditingController();
+    }
+  }
+
+  Future<void> _saveRecoveryQuestion() async {
+    if (_recoveryQuestion == null || _recoveryAnswerCtrl.text.trim().length < 2) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Choisissez une question et saisissez une réponse valide.')),
+      );
+      return;
+    }
+    setState(() => _savingRecovery = true);
+    try {
+      await context.read<ApiClient>().setRecoveryQuestion(
+        recoveryQuestion: _recoveryQuestion!,
+        recoveryAnswer: _recoveryAnswerCtrl.text.trim(),
+      );
+      _recoveryAnswerCtrl.clear();
+      context.read<AuthBloc>().add(AuthCheckEvent());
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Question secrète enregistrée. Conservez bien votre réponse.'),
+            backgroundColor: AppTheme.secondary,
+          ),
+        );
+      }
+    } on DioException catch (error) {
+      final data = error.response?.data;
+      final message = data is Map
+          ? (data['message'] ?? data['error'] ?? 'Impossible d’enregistrer la question.')
+          : 'Impossible d’enregistrer la question.';
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(message.toString()), backgroundColor: AppTheme.accent),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Impossible d’enregistrer la question.'), backgroundColor: AppTheme.accent),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _savingRecovery = false);
     }
   }
 
@@ -242,6 +298,54 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   labelText: 'Bio',
                   hintText: 'Parlez de vous, vos ambitions...',
                   alignLabelWithHint: true,
+                ),
+              ),
+              const SizedBox(height: 32),
+
+              const Divider(),
+              const SizedBox(height: 16),
+              const Text(
+                'Récupération du compte',
+                style: TextStyle(fontSize: AppTheme.fsHeadlineSm, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Configurez une question secrète pour pouvoir réinitialiser votre mot de passe sans email.',
+                style: TextStyle(color: AppTheme.textSecondary, height: 1.4),
+              ),
+              const SizedBox(height: 16),
+              DropdownButtonFormField<String>(
+                value: _recoveryQuestion,
+                isExpanded: true,
+                decoration: const InputDecoration(
+                  labelText: 'Question secrète',
+                  prefixIcon: Icon(Icons.help_outline_rounded),
+                ),
+                items: _recoveryQuestions.map((question) => DropdownMenuItem(
+                  value: question,
+                  child: Text(question, overflow: TextOverflow.ellipsis),
+                )).toList(),
+                onChanged: (value) => setState(() => _recoveryQuestion = value),
+              ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: _recoveryAnswerCtrl,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: const InputDecoration(
+                  labelText: 'Votre réponse secrète',
+                  prefixIcon: Icon(Icons.key_outlined),
+                  helperText: 'Saisissez une nouvelle réponse pour définir ou modifier votre question.',
+                ),
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: _savingRecovery ? null : _saveRecoveryQuestion,
+                  icon: _savingRecovery
+                      ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.shield_outlined),
+                  label: const Text('Enregistrer ma question secrète'),
                 ),
               ),
               const SizedBox(height: 40),
