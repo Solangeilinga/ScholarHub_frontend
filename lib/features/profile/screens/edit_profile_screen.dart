@@ -93,6 +93,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     }
   }
 
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _bioCtrl.dispose();
+    _recoveryAnswerCtrl.dispose();
+    super.dispose();
+  }
+
   Future<void> _saveRecoveryQuestion() async {
     if (_recoveryQuestion == null || _recoveryAnswerCtrl.text.trim().length < 2) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -306,7 +314,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
               const SizedBox(height: 16),
               const Text(
                 'Récupération du compte',
-                style: TextStyle(fontSize: AppTheme.fsHeadlineSm, fontWeight: FontWeight.w700),
+                style: TextStyle(fontSize: AppTheme.fsHeadlineLg, fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 8),
               const Text(
