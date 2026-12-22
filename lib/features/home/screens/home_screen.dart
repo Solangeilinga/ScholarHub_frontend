@@ -470,7 +470,7 @@ class _WelcomeHero extends StatelessWidget {
       duration: const Duration(milliseconds: 650),
       curve: Curves.easeOutCubic,
       builder: (context, value, child) => Opacity(
-        opacity: ((value - 0.94) / 0.06).clamp(0, 1),
+        opacity: ((value - 0.94) / 0.06).clamp(0.0, 1.0).toDouble(),
         child: Transform.scale(scale: value, child: child),
       ),
       child: Container(
