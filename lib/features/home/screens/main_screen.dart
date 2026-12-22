@@ -110,7 +110,9 @@ class _TabItem extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             // Indicateur + icône
-            Container(
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 240),
+              curve: Curves.easeOutCubic,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 color: isSelected
@@ -123,12 +125,20 @@ class _TabItem extends StatelessWidget {
                 alignment: Alignment.center,
                 children: [
                   // ⚡ Plus d'AnimatedSwitcher, simple condition
-                  Icon(
-                    isSelected ? tab.activeIcon : tab.icon,
-                    color: isSelected
-                        ? (isChat ? Colors.white : AppTheme.primary)
-                        : AppTheme.textSecondary,
-                    size: 22,
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 180),
+                    transitionBuilder: (child, animation) => ScaleTransition(
+                      scale: animation,
+                      child: FadeTransition(opacity: animation, child: child),
+                    ),
+                    child: Icon(
+                      isSelected ? tab.activeIcon : tab.icon,
+                      key: ValueKey(isSelected),
+                      color: isSelected
+                          ? (isChat ? Colors.white : AppTheme.primary)
+                          : AppTheme.textSecondary,
+                      size: 22,
+                    ),
                   ),
                   
                   // Badge AI
