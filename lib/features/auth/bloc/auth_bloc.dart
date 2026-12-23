@@ -16,10 +16,18 @@ class AuthLoginEvent extends AuthEvent {
   @override List<Object?> get props => [email, password];
 }
 class AuthRegisterEvent extends AuthEvent {
-  final String name, email, password;
+  final String name, email, password, recoveryQuestion, recoveryAnswer;
   final String? country;
-  AuthRegisterEvent({required this.name, required this.email, required this.password, this.country});
-  @override List<Object?> get props => [name, email, password, country];
+  AuthRegisterEvent({
+    required this.name,
+    required this.email,
+    required this.password,
+    required this.recoveryQuestion,
+    required this.recoveryAnswer,
+    this.country,
+  });
+  @override List<Object?> get props =>
+      [name, email, password, recoveryQuestion, recoveryAnswer, country];
 }
 class AuthLogoutEvent extends AuthEvent {}
 
@@ -87,6 +95,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         'name': event.name,
         'email': event.email,
         'password': event.password,
+        'recoveryQuestion': event.recoveryQuestion,
+        'recoveryAnswer': event.recoveryAnswer,
         if (event.country != null) 'country': event.country,
       });
       await apiClient.saveToken(response.data['token']);

@@ -125,8 +125,15 @@ class _ScholarshipDetailScreenState extends State<ScholarshipDetailScreen>
                   children: [
                     // Header avec logo
                     Container(
-                      color: AppTheme.surface,
-                      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                      decoration: const BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [Colors.white, Color(0xFFF1F4FF)],
+                        ),
+                        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+                      ),
+                      padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -391,11 +398,11 @@ class _ScholarshipDetailScreenState extends State<ScholarshipDetailScreen>
 
       // Boutons du bas
       bottomNavigationBar: Container(
-        padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
+        padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
         decoration: BoxDecoration(
           color: AppTheme.surface,
-          border:
-              const Border(top: BorderSide(color: AppTheme.border, width: 1.5)),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+          border: Border(top: BorderSide(color: AppTheme.border.withValues(alpha: 0.7))),
           boxShadow: [
             BoxShadow(
                 color: Colors.black.withValues(alpha: 0.05),
@@ -414,9 +421,9 @@ class _ScholarshipDetailScreenState extends State<ScholarshipDetailScreen>
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppTheme.primary,
                   side: const BorderSide(color: AppTheme.primary, width: 1.5),
-                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  padding: const EdgeInsets.symmetric(vertical: 17),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14)),
+                      borderRadius: BorderRadius.circular(16)),
                 ),
               ),
             ),

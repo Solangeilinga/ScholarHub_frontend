@@ -157,31 +157,11 @@ class _HomeScreenState extends State<HomeScreen>
               ),
             ),
 
-            // Stats
-            const SliverToBoxAdapter(
+            // Welcome hero
+            SliverToBoxAdapter(
               child: Padding(
-                padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
-                child: Row(
-                  children: [
-                    _StatCard(
-                        label: '500+',
-                        sublabel: 'Bourses',
-                        icon: Icons.school_rounded,
-                        color: AppTheme.primary),
-                    SizedBox(width: 10),
-                    _StatCard(
-                        label: '54',
-                        sublabel: 'Pays',
-                        icon: Icons.public_rounded,
-                        color: AppTheme.secondary),
-                    SizedBox(width: 10),
-                    _StatCard(
-                        label: '10k+',
-                        sublabel: 'Étudiants',
-                        icon: Icons.people_rounded,
-                        color: AppTheme.accent),
-                  ],
-                ),
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+                child: _WelcomeHero(userName: userName),
               ),
             ),
 
@@ -475,6 +455,137 @@ class _SectionHeader extends StatelessWidget {
                   fontWeight: FontWeight.w600)),
         ),
       ],
+    );
+  }
+}
+
+class _WelcomeHero extends StatelessWidget {
+  final String userName;
+  const _WelcomeHero({required this.userName});
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.94, end: 1),
+      duration: const Duration(milliseconds: 650),
+      curve: Curves.easeOutCubic,
+      builder: (context, value, child) => Opacity(
+        opacity: ((value - 0.94) / 0.06).clamp(0.0, 1.0).toDouble(),
+        child: Transform.scale(scale: value, child: child),
+      ),
+      child: Container(
+        height: 190,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF1729A8), Color(0xFF4358E8), Color(0xFF6675F2)],
+          ),
+          borderRadius: BorderRadius.circular(26),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x331B2FBE),
+              blurRadius: 22,
+              offset: Offset(0, 10),
+            ),
+          ],
+        ),
+        child: Stack(
+          children: [
+            Positioned(
+              right: -38,
+              top: -56,
+              child: Container(
+                width: 190,
+                height: 190,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white.withOpacity(0.08),
+                ),
+              ),
+            ),
+            Positioned(
+              right: 28,
+              bottom: -66,
+              child: Container(
+                width: 150,
+                height: 150,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white.withOpacity(0.13), width: 22),
+                ),
+              ),
+            ),
+            Positioned(
+              right: 26,
+              top: 30,
+              child: Container(
+                width: 94,
+                height: 94,
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.13),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white.withOpacity(0.28), width: 1.5),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0x33202A91), blurRadius: 18, offset: Offset(0, 9)),
+                  ],
+                ),
+                child: const Icon(Icons.school_rounded, color: Colors.white, size: 48),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 20, 124, 18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    userName.isEmpty ? 'Ton avenir commence ici' : 'Prêt à avancer, $userName ?',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: AppTheme.fsHeadlineMd,
+                      height: 1.15,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Découvre des bourses adaptées à ton parcours et à tes ambitions.',
+                    maxLines: 3,
+                    style: TextStyle(color: Color(0xFFE8EBFF), fontSize: AppTheme.fsBodySm, height: 1.35),
+                  ),
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    height: 38,
+                    child: ElevatedButton(
+                      onPressed: () => context.go('/explore'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: AppTheme.primary,
+                        minimumSize: Size.zero,
+                        padding: const EdgeInsets.symmetric(horizontal: 14),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(11)),
+                        elevation: 0,
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text('Explorer les bourses', style: TextStyle(fontSize: AppTheme.fsLabelSm, fontWeight: FontWeight.w800)),
+                          SizedBox(width: 6),
+                          Icon(Icons.arrow_forward_rounded, size: 16),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

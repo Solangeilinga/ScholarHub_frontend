@@ -90,11 +90,26 @@ class ApiClient {
       _dio.post('/auth/login', data: data);
   Future<Response> getMe() => _dio.get('/auth/me');
   Future<Response> logout() => _dio.post('/auth/logout');
-  Future<Response> forgotPassword(String email) =>
-      _dio.post('/auth/forgot-password', data: {'email': email});
-  Future<Response> resetPassword(String token, String password) =>
-      _dio.post('/auth/reset-password',
-          data: {'token': token, 'password': password});
+  Future<Response> getRecoveryQuestion(String email) =>
+      _dio.post('/auth/recovery-question', data: {'email': email});
+  Future<Response> resetPassword({
+    required String email,
+    required String recoveryAnswer,
+    required String password,
+  }) =>
+      _dio.post('/auth/reset-password', data: {
+        'email': email,
+        'recoveryAnswer': recoveryAnswer,
+        'password': password,
+      });
+  Future<Response> setRecoveryQuestion({
+    required String recoveryQuestion,
+    required String recoveryAnswer,
+  }) =>
+      _dio.post('/auth/recovery-question/set', data: {
+        'recoveryQuestion': recoveryQuestion,
+        'recoveryAnswer': recoveryAnswer,
+      });
 
   // Scholarships
   Future<Response> getScholarships(Map<String, dynamic> params) =>

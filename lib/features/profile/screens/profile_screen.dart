@@ -114,17 +114,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
               // Header
               SliverToBoxAdapter(
                 child: Container(
-                  color: AppTheme.surface,
-                  padding: const EdgeInsets.fromLTRB(24, 60, 24, 28),
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFF1729A8), Color(0xFF4358E8), Color(0xFF6675F2)],
+                    ),
+                    borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
+                  ),
+                  padding: const EdgeInsets.fromLTRB(24, 60, 24, 30),
                   child: Column(
                     children: [
                       Container(
                         width: 88,
                         height: 88,
                         decoration: BoxDecoration(
-                          color: AppTheme.primary,
+                          color: Colors.white.withValues(alpha: 0.16),
                           shape: BoxShape.circle,
-                          border: Border.all(color: AppTheme.border, width: 3),
+                          border: Border.all(color: Colors.white.withValues(alpha: 0.55), width: 2),
+                          boxShadow: const [
+                            BoxShadow(color: Color(0x33202A91), blurRadius: 20, offset: Offset(0, 8)),
+                          ],
                         ),
                         child: Center(
                           child: Text(
@@ -141,11 +151,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           style: const TextStyle(
                               fontSize: AppTheme.fsHeadlineMd,
                               fontWeight: FontWeight.w700,
-                              color: AppTheme.textPrimary)),
+                              color: Colors.white)),
                       const SizedBox(height: 4),
                       Text(email,
                           style: const TextStyle(
-                              color: AppTheme.textSecondary,
+                              color: Color(0xFFE8EBFF),
                               fontSize: AppTheme.fsBodyMd)),
                       const SizedBox(height: 12),
                       if (country.isNotEmpty || level.isNotEmpty)
@@ -331,13 +341,13 @@ class _Tag extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
       decoration: BoxDecoration(
-        color: AppTheme.primary.withValues(alpha: 0.08),
+        color: Colors.white.withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.border),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
       ),
       child: Text(label,
           style: const TextStyle(
-              color: AppTheme.primary,
+              color: Colors.white,
               fontSize: AppTheme.fsLabelSm,
               fontWeight: FontWeight.w500)),
     );

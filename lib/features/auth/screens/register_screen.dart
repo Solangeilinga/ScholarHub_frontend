@@ -18,7 +18,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _nameCtrl = TextEditingController();
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
+  final _recoveryAnswerCtrl = TextEditingController();
+  String? _selectedRecoveryQuestion;
   String? _selectedCountry;
+  static const _recoveryQuestions = [
+    'Quelle est votre ville natale ?',
+    'Quel est le nom de votre première école ?',
+    'Quel était votre surnom pendant l’enfance ?',
+    'Quel est le prénom de votre meilleur ami d’enfance ?',
+    'Quel était le prénom de votre professeur préféré ?',
+  ];
   bool _obscurePassword = true;
   bool _acceptTerms = false;
 
@@ -31,6 +40,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _nameCtrl.dispose();
     _emailCtrl.dispose();
     _passwordCtrl.dispose();
+    _recoveryAnswerCtrl.dispose();
     super.dispose();
   }
 
@@ -48,6 +58,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         name: _nameCtrl.text.trim(),
         email: _emailCtrl.text.trim(),
         password: _passwordCtrl.text,
+        recoveryQuestion: _selectedRecoveryQuestion!,
+        recoveryAnswer: _recoveryAnswerCtrl.text.trim(),
         country: _selectedCountry,
       ));
     }
@@ -135,6 +147,36 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                   ),
                   validator: (v) => v!.length >= 8 ? null : 'Minimum 8 caractères',
+                ),
+                const SizedBox(height: 16),
+
+                DropdownButtonFormField<String>(
+                  value: _selectedRecoveryQuestion,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Question secrète',
+                    prefixIcon: Icon(Icons.help_outline_rounded),
+                  ),
+                  items: _recoveryQuestions.map((question) => DropdownMenuItem(
+                    value: question,
+                    child: Text(question, overflow: TextOverflow.ellipsis),
+                  )).toList(),
+                  onChanged: (value) => setState(() => _selectedRecoveryQuestion = value),
+                  validator: (value) => value == null ? 'Choisissez une question secrète' : null,
+                ),
+                const SizedBox(height: 16),
+
+                TextFormField(
+                  controller: _recoveryAnswerCtrl,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: const InputDecoration(
+                    labelText: 'Votre réponse secrète',
+                    prefixIcon: Icon(Icons.key_outlined),
+                    helperText: 'Retenez bien cette réponse : elle servira à récupérer votre compte.',
+                  ),
+                  validator: (value) => value == null || value.trim().length < 2
+                      ? 'Réponse trop courte'
+                      : null,
                 ),
                 const SizedBox(height: 16),
 

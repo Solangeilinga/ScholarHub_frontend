@@ -36,32 +36,32 @@ class _MainScreenState extends State<MainScreen> {
     final currentIndex = widget.navigationShell.currentIndex;
     return Scaffold(
       body: widget.navigationShell,
-      bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          color: AppTheme.surface,
-          border: Border(top: BorderSide(color: AppTheme.border, width: 1)),
-          boxShadow: [
-            BoxShadow(
-              color: Color(0x0F000000), // ⚡ alpha en dur pour const
-              blurRadius: 20,
-              offset: Offset(0, -4),
-            ),
-          ],
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: List.generate(_tabs.length, (i) {
-                return _TabItem(
-                  key: ValueKey(i), // ⚡ key pour éviter les rebuilds
-                  tab: _tabs[i],
-                  isSelected: currentIndex == i,
-                  onTap: () => _onTabTapped(i),
-                );
-              }),
-            ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+          decoration: BoxDecoration(
+            color: AppTheme.surface,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: AppTheme.border.withValues(alpha: 0.8)),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x1A101B55),
+                blurRadius: 24,
+                offset: Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: List.generate(_tabs.length, (i) {
+              return _TabItem(
+                key: ValueKey(i),
+                tab: _tabs[i],
+                isSelected: currentIndex == i,
+                onTap: () => _onTabTapped(i),
+              );
+            }),
           ),
         ),
       ),
@@ -110,7 +110,9 @@ class _TabItem extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             // Indicateur + icône
-            Container(
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 240),
+              curve: Curves.easeOutCubic,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 color: isSelected
@@ -123,12 +125,20 @@ class _TabItem extends StatelessWidget {
                 alignment: Alignment.center,
                 children: [
                   // ⚡ Plus d'AnimatedSwitcher, simple condition
-                  Icon(
-                    isSelected ? tab.activeIcon : tab.icon,
-                    color: isSelected
-                        ? (isChat ? Colors.white : AppTheme.primary)
-                        : AppTheme.textSecondary,
-                    size: 22,
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 180),
+                    transitionBuilder: (child, animation) => ScaleTransition(
+                      scale: animation,
+                      child: FadeTransition(opacity: animation, child: child),
+                    ),
+                    child: Icon(
+                      isSelected ? tab.activeIcon : tab.icon,
+                      key: ValueKey(isSelected),
+                      color: isSelected
+                          ? (isChat ? Colors.white : AppTheme.primary)
+                          : AppTheme.textSecondary,
+                      size: 22,
+                    ),
                   ),
                   
                   // Badge AI
