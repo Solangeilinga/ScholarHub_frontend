@@ -96,8 +96,15 @@ class _ScholarshipListScreenState extends State<ScholarshipListScreen> {
     return Scaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
-        backgroundColor: AppTheme.surface,
-        title: const Text('Explorer les bourses'),
+        backgroundColor: AppTheme.background,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        toolbarHeight: 68,
+        title: const Text(
+          'Explorer les bourses',
+          style: TextStyle(fontSize: AppTheme.fsHeadlineMd, fontWeight: FontWeight.w800, color: AppTheme.textPrimary),
+        ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(60),
           child: Padding(
@@ -151,8 +158,10 @@ class _SearchBar extends StatelessWidget {
       controller: controller,
       onSubmitted: (_) => onSearch(),
       decoration: InputDecoration(
-        hintText: 'Rechercher par nom, domaine...',
-        prefixIcon: const Icon(Icons.search),
+        hintText: 'Rechercher une bourse, un pays, un domaine...',
+        filled: true,
+        fillColor: Colors.white,
+        prefixIcon: const Icon(Icons.search_rounded),
         suffixIcon: _SearchSuffix(
           controller: controller,
           onSearch: onSearch,
@@ -242,8 +251,8 @@ class _FilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 48,
-      color: AppTheme.surface,
+      height: 54,
+      color: AppTheme.background,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
