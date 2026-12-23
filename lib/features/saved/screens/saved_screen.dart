@@ -99,10 +99,11 @@ class _SavedScreenState extends State<SavedScreen> {
           slivers: [
             // AppBar
             SliverAppBar(
-              backgroundColor: AppTheme.surface,
+              backgroundColor: AppTheme.background,
+              surfaceTintColor: Colors.transparent,
               elevation: 0,
               pinned: true,
-              toolbarHeight: 64,
+              toolbarHeight: 72,
               flexibleSpace: const _AppBarContent(), // ⚡ Widget extrait
             ),
 
@@ -156,7 +157,7 @@ class _AppBarContent extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text('Sauvegardées',
+              const Text('Mes favoris',
                   style: TextStyle(
                       fontSize: AppTheme.fsHeadlineMd,
                       fontWeight: FontWeight.w800,
@@ -297,13 +298,17 @@ class _SavedScholarshipCardState extends State<_SavedScholarshipCard>
         child: GestureDetector(
           onTap: widget.onTap,
           child: Container(
-            margin: const EdgeInsets.only(bottom: 12),
+            margin: const EdgeInsets.only(bottom: 14),
             decoration: BoxDecoration(
-              color: AppTheme.surface,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppTheme.border, width: 1.5),
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Colors.white, Color(0xFFF8FAFF)],
+              ),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: AppTheme.border.withValues(alpha: 0.85)),
               boxShadow: const [
-                BoxShadow(color: Color(0x0A000000), blurRadius: 8, offset: Offset(0, 2)), // ⚡ alpha en dur
+                BoxShadow(color: Color(0x10101B55), blurRadius: 18, offset: Offset(0, 6)),
               ],
             ),
             child: Column(
