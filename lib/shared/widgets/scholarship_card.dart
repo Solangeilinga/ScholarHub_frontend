@@ -22,17 +22,22 @@ class ScholarshipCard extends StatelessWidget {
       onTap: () =>
           context.push('/scholarships/${scholarship.id}', extra: scholarship),
       child: Container(
-        margin: const EdgeInsets.only(bottom: 4),
-        padding: const EdgeInsets.all(16),
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppTheme.border, width: 1.5),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Colors.white, Color(0xFFF8FAFF)],
+          ),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppTheme.border.withValues(alpha: 0.85)),
           boxShadow: [
             BoxShadow(
-                color: Colors.black.withValues(alpha: 0.04),
-                blurRadius: 8,
-                offset: const Offset(0, 2)),
+              color: AppTheme.primary.withValues(alpha: 0.055),
+              blurRadius: 20,
+              offset: const Offset(0, 7),
+            ),
           ],
         ),
         child: Column(
