@@ -31,11 +31,13 @@ class _SavedScreenState extends State<SavedScreen> {
     try {
       final api = context.read<ApiClient>();
       final res = await api.getSaved();
+      if (!mounted) return;
       setState(() {
         _saved = (res.data['saved'] as List).map((s) => Scholarship.fromJson(s)).toList();
         _loading = false;
       });
     } catch (_) {
+      if (!mounted) return;
       setState(() => _loading = false);
     }
   }
@@ -48,6 +50,7 @@ class _SavedScreenState extends State<SavedScreen> {
 
     try {
       await context.read<ApiClient>().unsaveScholarship(s.id);
+      if (!mounted) return;
       context
           .read<ScholarshipBloc>()
           .add(SyncSaveStateEvent(id: s.id, isSaved: false));
