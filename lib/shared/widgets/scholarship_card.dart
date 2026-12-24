@@ -11,236 +11,203 @@ class ScholarshipCard extends StatelessWidget {
   final Scholarship scholarship;
   const ScholarshipCard({super.key, required this.scholarship});
 
-  String _formatDate(DateTime? date) {
-    if (date == null) return 'Non communiquée';
-    return formatDateFr(date);
-  }
+  String _date(DateTime? value) =>
+      value == null ? 'Date non communiquée' : formatDateFr(value);
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () =>
-          context.push('/scholarships/${scholarship.id}', extra: scholarship),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Colors.white, Color(0xFFF8FAFF)],
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(22),
+      child: InkWell(
+        onTap: () => context.push('/scholarships/${scholarship.id}', extra: scholarship),
+        borderRadius: BorderRadius.circular(22),
+        child: Container(
+          padding: const EdgeInsets.all(17),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: AppTheme.border),
+            boxShadow: const [
+              BoxShadow(color: Color(0x09172B4D), blurRadius: 18, offset: Offset(0, 7)),
+            ],
           ),
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: AppTheme.border.withValues(alpha: 0.85)),
-          boxShadow: [
-            BoxShadow(
-              color: AppTheme.primary.withValues(alpha: 0.055),
-              blurRadius: 20,
-              offset: const Offset(0, 7),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header avec logo
-            Row(
-              children: [
-                // Logo du fournisseur
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: AppTheme.primary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(12),
-                    image: scholarship.providerLogo != null
-                        ? DecorationImage(
-                            image: NetworkImage(scholarship.providerLogo!),
-                            fit: BoxFit.cover,
-                          )
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFEAF1FA),
+                      borderRadius: BorderRadius.circular(15),
+                      image: scholarship.providerLogo != null
+                          ? DecorationImage(
+                              image: NetworkImage(scholarship.providerLogo!),
+                              fit: BoxFit.cover,
+                            )
+                          : null,
+                    ),
+                    child: scholarship.providerLogo == null
+                        ? const Icon(Icons.account_balance_rounded,
+                            color: AppTheme.primary, size: 25)
                         : null,
                   ),
-                  child: scholarship.providerLogo == null
-                      ? const Icon(Icons.school_rounded,
-                          color: AppTheme.primary)
-                      : null,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        scholarship.provider,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall!
-                            .copyWith(color: AppTheme.textSecondary),
-                      ),
-                      Text(
-                        scholarship.title,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodyLarge!
-                            .copyWith(fontWeight: FontWeight.w600),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-                _BookmarkButton(scholarship: scholarship),
-              ],
-            ),
-
-            const SizedBox(height: 12),
-
-            // Niveaux d'études (tableau)
-            if (scholarship.level.isNotEmpty) ...[
-              Wrap(
-                spacing: 4,
-                runSpacing: 4,
-                children: scholarship.level
-                    .map((level) => Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: AppTheme.secondary.withValues(alpha: 0.08),
-                            borderRadius: BorderRadius.circular(12),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            scholarship.provider,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: AppTheme.secondary,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
-                          child: Text(
-                            formatLevelLabel(level),
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall!
-                                .copyWith(
-                                    fontWeight: FontWeight.w500,
-                                    color: AppTheme.secondary),
+                          const SizedBox(height: 4),
+                          Text(
+                            scholarship.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: AppTheme.textPrimary,
+                              fontSize: 15,
+                              height: 1.25,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -.2,
+                            ),
                           ),
-                        ))
-                    .toList(),
-              ),
-              const SizedBox(height: 8),
-            ],
-
-            // Footer avec type, deadline, durée et montant
-            Row(
-              children: [
-                // Type badge
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: AppTheme.primary.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    scholarship.typeLabel,
-                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                          color: AppTheme.primary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-
-                // Deadline
-                Icon(
-                  Icons.calendar_today_outlined,
-                  size: 13,
-                  color: scholarship.isExpiringSoon
-                      ? AppTheme.accent
-                      : AppTheme.textSecondary,
-                ),
-                const SizedBox(width: 4),
-                Flexible(
-                  child: Text(
-                    _formatDate(scholarship.deadline),
-                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                          color: scholarship.isExpiringSoon
-                              ? AppTheme.accent
-                              : AppTheme.textSecondary,
-                          fontWeight: scholarship.isExpiringSoon
-                              ? FontWeight.w600
-                              : FontWeight.normal,
-                        ),
-                  ),
-                ),
-
-                const Spacer(),
-
-                // Durée (si disponible)
-                if (scholarship.duration != null) ...[
-                  Icon(
-                    Icons.schedule_outlined,
-                    size: 13,
-                    color: AppTheme.textSecondary,
-                  ),
-                  const SizedBox(width: 2),
-                  Text(
-                    scholarship.duration!,
-                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                          color: AppTheme.textSecondary,
-                        ),
-                  ),
-                  const SizedBox(width: 8),
-                ],
-
-                // Montant
-                if (scholarship.amount != null)
-                  Text(
-                    scholarship.amountFormatted,
-                    style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: AppTheme.primary,
-                        ),
-                  ),
-              ],
-            ),
-
-            // Badge expire bientôt
-            if (scholarship.isExpiringSoon) ...[
-              const SizedBox(height: 8),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AppTheme.accent.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: Text(
-                  '⏰ Expire dans ${scholarship.daysLeft} jour(s) !',
-                  style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                      color: AppTheme.accent, fontWeight: FontWeight.w600),
-                ),
-              ),
-            ],
-
-            // Date de début (si disponible)
-            if (scholarship.startDate != null) ...[
-              const SizedBox(height: 6),
-              Row(
-                children: [
-                  Icon(
-                    Icons.play_circle_outline,
-                    size: 12,
-                    color: AppTheme.textSecondary,
+                        ],
+                      ),
+                    ),
                   ),
                   const SizedBox(width: 4),
-                  Text(
-                    'Début: ${_formatDate(scholarship.startDate)}',
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodySmall!
-                        .copyWith(color: AppTheme.textSecondary),
-                  ),
+                  _BookmarkButton(scholarship: scholarship),
                 ],
               ),
+              const SizedBox(height: 15),
+              Wrap(
+                spacing: 7,
+                runSpacing: 7,
+                children: [
+                  _InfoPill(
+                    label: scholarship.typeLabel,
+                    background: const Color(0xFFEAF7F5),
+                    foreground: const Color(0xFF168F83),
+                  ),
+                  ...scholarship.level.take(2).map((level) => _InfoPill(
+                        label: formatLevelLabel(level),
+                        background: const Color(0xFFF0F3F8),
+                        foreground: AppTheme.secondary,
+                      )),
+                  if (scholarship.level.length > 2)
+                    _InfoPill(
+                      label: '+${scholarship.level.length - 2}',
+                      background: const Color(0xFFF0F3F8),
+                      foreground: AppTheme.secondary,
+                    ),
+                ],
+              ),
+              const SizedBox(height: 15),
+              Container(height: 1, color: const Color(0xFFF0F2F6)),
+              const SizedBox(height: 13),
+              Row(
+                children: [
+                  const Icon(Icons.event_outlined, size: 16, color: AppTheme.secondary),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      _date(scholarship.deadline),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: scholarship.isExpiringSoon ? AppTheme.accent : AppTheme.secondary,
+                        fontSize: 11,
+                        fontWeight: scholarship.isExpiringSoon ? FontWeight.w800 : FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  if (scholarship.amount != null) ...[
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF172554),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          scholarship.amountFormatted,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              if (scholarship.isExpiringSoon) ...[
+                const SizedBox(height: 11),
+                Row(
+                  children: [
+                    const Icon(Icons.timer_outlined, size: 14, color: AppTheme.accent),
+                    const SizedBox(width: 5),
+                    Text(
+                      'Expire dans ${scholarship.daysLeft} jour(s)',
+                      style: const TextStyle(
+                        color: AppTheme.accent,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _InfoPill extends StatelessWidget {
+  final String label;
+  final Color background;
+  final Color foreground;
+  const _InfoPill({
+    required this.label,
+    required this.background,
+    required this.foreground,
+  });
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: background,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(label,
+            style: TextStyle(
+              color: foreground,
+              fontSize: 10,
+              fontWeight: FontWeight.w700,
+            )),
+      );
 }
 
 class _BookmarkButton extends StatefulWidget {
@@ -254,8 +221,8 @@ class _BookmarkButton extends StatefulWidget {
 class _BookmarkButtonState extends State<_BookmarkButton>
     with SingleTickerProviderStateMixin {
   late bool _isSaved;
-  late AnimationController _controller;
-  late Animation<double> _scale;
+  late final AnimationController _controller;
+  late final Animation<double> _scale;
 
   @override
   void initState() {
@@ -263,17 +230,11 @@ class _BookmarkButtonState extends State<_BookmarkButton>
     _isSaved = widget.scholarship.isSaved;
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 280),
     );
-    _scale = Tween<double>(begin: 1.0, end: 1.4).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.elasticOut),
+    _scale = Tween<double>(begin: 1, end: 1.25).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
     );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
   }
 
   @override
@@ -284,55 +245,49 @@ class _BookmarkButtonState extends State<_BookmarkButton>
     }
   }
 
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   void _toggle() {
     HapticFeedback.lightImpact();
-    setState(() => _isSaved = !_isSaved);
+    final next = !_isSaved;
+    setState(() => _isSaved = next);
     _controller.forward(from: 0);
     context.read<ScholarshipBloc>().add(
-          ToggleSaveEvent(id: widget.scholarship.id, isSaved: !_isSaved),
-        );
+      ToggleSaveEvent(id: widget.scholarship.id, isSaved: next),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocListener<ScholarshipBloc, ScholarshipState>(
-      listenWhen: (_, curr) =>
-          curr is ScholarshipSavedToggledState &&
-          curr.scholarshipId == widget.scholarship.id,
+      listenWhen: (_, current) =>
+          current is ScholarshipSavedToggledState &&
+          current.scholarshipId == widget.scholarship.id,
       listener: (context, state) {
         if (state is ScholarshipSavedToggledState) {
           setState(() => _isSaved = state.isSaved);
         }
       },
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: _toggle,
-        child: AnimatedBuilder(
-          animation: _scale,
-          builder: (_, child) =>
-              Transform.scale(scale: _scale.value, child: child),
+        child: ScaleTransition(
+          scale: _scale,
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: const EdgeInsets.all(8),
+            duration: const Duration(milliseconds: 180),
+            padding: const EdgeInsets.all(9),
             decoration: BoxDecoration(
-              color: _isSaved
-                  ? AppTheme.primary.withValues(alpha: 0.1)
-                  : Colors.transparent,
-              borderRadius: BorderRadius.circular(10),
+              color: _isSaved ? const Color(0xFFEAF7F5) : const Color(0xFFF4F6FA),
+              borderRadius: BorderRadius.circular(12),
             ),
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 200),
-              transitionBuilder: (child, anim) => ScaleTransition(
-                scale: anim,
-                child: FadeTransition(opacity: anim, child: child),
-              ),
-              child: Icon(
-                _isSaved
-                    ? Icons.bookmark_rounded
-                    : Icons.bookmark_outline_rounded,
-                key: ValueKey(_isSaved),
-                color: _isSaved ? AppTheme.primary : AppTheme.textSecondary,
-                size: 22,
-              ),
+            child: Icon(
+              _isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+              color: _isSaved ? const Color(0xFF168F83) : AppTheme.secondary,
+              size: 20,
             ),
           ),
         ),
