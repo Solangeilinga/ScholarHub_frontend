@@ -105,7 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     validator: (v) {
                       final email = v?.trim() ?? '';
-                      return RegExp(r'^[^\\s@]+@[^\\s@]+\\.[^\\s@]+
+                      return RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+
                   ),
                   const SizedBox(height: 14),
 
