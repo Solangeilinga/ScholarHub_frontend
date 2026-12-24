@@ -398,10 +398,10 @@ class _ResultsList extends StatelessWidget {
               );
             },
             child: ListView.builder(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
               itemCount: state.scholarships.length,
               itemBuilder: (_, i) => Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(bottom: 14),
                 child: ScholarshipCard(
                   key: ValueKey(state.scholarships[i].id),
                   scholarship: state.scholarships[i],
