@@ -176,6 +176,23 @@ class ScholarshipCard extends StatelessWidget {
                   ],
                 ),
               ],
+              const SizedBox(height: 13),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    'Voir les détails',
+                    style: TextStyle(
+                      color: AppTheme.primary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  const Icon(Icons.arrow_forward_rounded,
+                      color: AppTheme.primary, size: 16),
+                ],
+              ),
             ],
           ),
         ),
