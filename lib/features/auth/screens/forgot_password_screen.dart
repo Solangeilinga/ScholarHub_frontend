@@ -53,7 +53,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   Future<void> _findQuestion() async {
     final email = _emailCtrl.text.trim();
-    if (!RegExp(r'^[^\\s@]+@[^\\s@]+\\.[^\\s@]+
+    if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+
       _showMessage('Veuillez entrer une adresse email valide.');
       return;
     }
