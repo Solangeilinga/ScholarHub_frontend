@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import '../bloc/scholarship_bloc.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/display_formatters.dart';
@@ -57,16 +58,56 @@ class _ScholarshipListScreenState extends State<ScholarshipListScreen> {
   }
 
   void _search() {
-    final filters = <String, dynamic>{};
-    if (_searchCtrl.text.isNotEmpty) filters['search'] = _searchCtrl.text;
-    if (_selectedType != null) filters['type'] = _selectedType;
-    if (_selectedLevel != null) filters['level'] = _selectedLevel;
-    
-    // ⚡ Évite de rebuild si les filtres sont identiques
+    final filters = Map<String, dynamic>.from(_filters);
+    if (_searchCtrl.text.trim().isNotEmpty) {
+      filters['search'] = _searchCtrl.text.trim();
+    } else {
+      filters.remove('search');
+    }
+    if (_selectedType != null) {
+      filters['type'] = _selectedType;
+    } else if (_filters['type'] == null) {
+      filters.remove('type');
+    }
+    if (_selectedLevel != null) {
+      filters['level'] = _selectedLevel;
+    } else if (_filters['level'] is String) {
+      filters.remove('level');
+    }
+
     if (_filters.toString() == filters.toString()) return;
-    
     setState(() => _filters = filters);
-    context.read<ScholarshipBloc>().add(LoadScholarshipsEvent(filters: filters, refresh: true));
+    context.read<ScholarshipBloc>().add(
+      LoadScholarshipsEvent(filters: filters, refresh: true),
+    );
+  }
+
+  Future<void> _openAdvancedFilters() async {
+    final result = await context.push<Map<String, dynamic>>(
+      '/filter',
+      extra: _filters,
+    );
+    if (!mounted || result == null) return;
+
+    setState(() {
+      _filters = Map<String, dynamic>.from(result);
+      _selectedType = result['type'] as String?;
+      final level = result['level'];
+      _selectedLevel = level is String
+          ? level
+          : level is List && level.length == 1
+              ? level.first.toString()
+              : null;
+    });
+
+    final filters = Map<String, dynamic>.from(_filters);
+    if (_searchCtrl.text.trim().isNotEmpty) {
+      filters['search'] = _searchCtrl.text.trim();
+    }
+    setState(() => _filters = filters);
+    context.read<ScholarshipBloc>().add(
+      LoadScholarshipsEvent(filters: filters, refresh: true),
+    );
   }
 
   void _clearFilters() {
@@ -105,6 +146,32 @@ class _ScholarshipListScreenState extends State<ScholarshipListScreen> {
           'Explorer les bourses',
           style: TextStyle(fontSize: AppTheme.fsHeadlineMd, fontWeight: FontWeight.w800, color: AppTheme.textPrimary),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Filtres avancés',
+            onPressed: _openAdvancedFilters,
+            icon: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                const Icon(Icons.tune_rounded, color: AppTheme.primary),
+                if (_filters.isNotEmpty)
+                  Positioned(
+                    top: -2,
+                    right: -3,
+                    child: Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                        color: AppTheme.accent,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 6),
+        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(60),
           child: Padding(
