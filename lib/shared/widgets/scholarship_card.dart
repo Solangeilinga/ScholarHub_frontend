@@ -41,7 +41,7 @@ class ScholarshipCard extends StatelessWidget {
                     width: 50,
                     height: 50,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEAF1FA),
+                      color: const Color(0xFFE7EBFA),
                       borderRadius: BorderRadius.circular(15),
                       image: scholarship.providerLogo != null
                           ? DecorationImage(
@@ -100,12 +100,12 @@ class ScholarshipCard extends StatelessWidget {
                 children: [
                   _InfoPill(
                     label: scholarship.typeLabel,
-                    background: const Color(0xFFEAF7F5),
-                    foreground: const Color(0xFF168F83),
+                    background: const Color(0xFFE7EBFA),
+                    foreground: AppTheme.primary,
                   ),
                   ...scholarship.level.take(2).map((level) => _InfoPill(
                         label: formatLevelLabel(level),
-                        background: const Color(0xFFF0F3F8),
+                        background: const Color(0xFFEEF1FB),
                         foreground: AppTheme.secondary,
                       )),
                   if (scholarship.level.length > 2)
@@ -141,7 +141,7 @@ class ScholarshipCard extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF172554),
+                          color: AppTheme.primary,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
@@ -176,6 +176,23 @@ class ScholarshipCard extends StatelessWidget {
                   ],
                 ),
               ],
+              const SizedBox(height: 13),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    'Voir les détails',
+                    style: TextStyle(
+                      color: AppTheme.primary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  const Icon(Icons.arrow_forward_rounded,
+                      color: AppTheme.primary, size: 16),
+                ],
+              ),
             ],
           ),
         ),
@@ -281,12 +298,12 @@ class _BookmarkButtonState extends State<_BookmarkButton>
             duration: const Duration(milliseconds: 180),
             padding: const EdgeInsets.all(9),
             decoration: BoxDecoration(
-              color: _isSaved ? const Color(0xFFEAF7F5) : const Color(0xFFF4F6FA),
+              color: _isSaved ? const Color(0xFFE7EBFA) : const Color(0xFFEEF1FB),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
               _isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
-              color: _isSaved ? const Color(0xFF168F83) : AppTheme.secondary,
+              color: _isSaved ? AppTheme.primary : AppTheme.secondary,
               size: 20,
             ),
           ),

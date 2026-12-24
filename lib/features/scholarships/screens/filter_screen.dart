@@ -14,8 +14,8 @@ class FilterScreen extends StatefulWidget {
 
 class _FilterScreenState extends State<FilterScreen> {
   String? _type;
-  List<String> _levels = [];
-  List<String> _countries = [];
+  String? _level;
+  String? _country;
   String? _language; // ← Utilise le code (ex: 'FR', 'EN')
   int? _deadlineDays;
 
@@ -54,16 +54,17 @@ class _FilterScreenState extends State<FilterScreen> {
 
       final levelFilter = widget.filters!['level'];
       if (levelFilter is String) {
-        _levels = [levelFilter];
-      } else if (levelFilter is List) {
-        _levels = List<String>.from(levelFilter);
+        _level = levelFilter;
+      } else if (levelFilter is List && levelFilter.isNotEmpty) {
+        _level = levelFilter.first.toString();
       }
 
-      final countryFilter = widget.filters!['countries'];
+      final countryFilter =
+          widget.filters!['country'] ?? widget.filters!['countries'];
       if (countryFilter is String) {
-        _countries = [countryFilter];
-      } else if (countryFilter is List) {
-        _countries = List<String>.from(countryFilter);
+        _country = countryFilter;
+      } else if (countryFilter is List && countryFilter.isNotEmpty) {
+        _country = countryFilter.first.toString();
       }
 
       _language = widget.filters!['language']; // ← Déjà en code
@@ -73,34 +74,29 @@ class _FilterScreenState extends State<FilterScreen> {
     }
   }
 
+  int get _activeFilterCount =>
+      (_type != null ? 1 : 0) +
+      (_level != null ? 1 : 0) +
+      (_country != null ? 1 : 0) +
+      (_language != null ? 1 : 0) +
+      (_deadlineDays != null ? 1 : 0);
+
   Map<String, dynamic> get _activeFilters {
     final f = <String, dynamic>{};
     if (_type != null) f['type'] = _type;
-    if (_levels.isNotEmpty) f['level'] = _levels;
-    if (_countries.isNotEmpty) f['countries'] = _countries;
+    if (_level != null) f['level'] = _level;
+    if (_country != null) f['country'] = _country;
     if (_language != null) f['language'] = _language; // ← Envoie le code
     if (_deadlineDays != null) f['deadlineDays'] = _deadlineDays;
     return f;
   }
 
   void _toggleLevel(String level) {
-    setState(() {
-      if (_levels.contains(level)) {
-        _levels.remove(level);
-      } else {
-        _levels.add(level);
-      }
-    });
+    setState(() => _level = _level == level ? null : level);
   }
 
   void _toggleCountry(String countryCode) {
-    setState(() {
-      if (_countries.contains(countryCode)) {
-        _countries.remove(countryCode);
-      } else {
-        _countries.add(countryCode);
-      }
-    });
+    setState(() => _country = _country == countryCode ? null : countryCode);
   }
 
   @override
@@ -116,8 +112,8 @@ class _FilterScreenState extends State<FilterScreen> {
             onPressed: () {
               setState(() {
                 _type = null;
-                _levels = [];
-                _countries = [];
+                _level = null;
+                _country = null;
                 _language = null;
                 _deadlineDays = null;
               });
@@ -151,7 +147,7 @@ class _FilterScreenState extends State<FilterScreen> {
                 _levelsMap.entries
                     .map((e) => FilterChip(
                           label: Text(e.value),
-                          selected: _levels.contains(e.key),
+                          selected: _level == e.key,
                           onSelected: (_) => _toggleLevel(e.key),
                           selectedColor:
                               AppTheme.secondary.withValues(alpha: 0.15),
@@ -164,9 +160,9 @@ class _FilterScreenState extends State<FilterScreen> {
                 africanCountries
                     .map((country) => FilterChip(
                           label: Text(country.name),
-                          selected: _countries.contains(country.code),
+                          selected: _country == country.code,
                           onSelected: (_) => _toggleCountry(country.code),
-                          selectedColor: Colors.teal.withValues(alpha: 0.15),
+                          selectedColor: AppTheme.primary.withValues(alpha: 0.15),
                           avatar: Text(country.flag),
                         ))
                     .toList()),
@@ -180,7 +176,7 @@ class _FilterScreenState extends State<FilterScreen> {
                           selected: _language == lang.code,
                           onSelected: (v) =>
                               setState(() => _language = v ? lang.code : null),
-                          selectedColor: Colors.orange.withValues(alpha: 0.15),
+                          selectedColor: AppTheme.gold.withValues(alpha: 0.22),
                         ))
                     .toList()),
 
@@ -211,7 +207,7 @@ class _FilterScreenState extends State<FilterScreen> {
         ),
         child: ElevatedButton(
           onPressed: () => context.pop(_activeFilters),
-          child: Text('Appliquer les filtres (${_activeFilters.length})'),
+          child: Text('Appliquer les filtres ($_activeFilterCount)'),
         ),
       ),
     );

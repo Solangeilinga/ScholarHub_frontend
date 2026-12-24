@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import '../bloc/scholarship_bloc.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/display_formatters.dart';
@@ -57,16 +58,56 @@ class _ScholarshipListScreenState extends State<ScholarshipListScreen> {
   }
 
   void _search() {
-    final filters = <String, dynamic>{};
-    if (_searchCtrl.text.isNotEmpty) filters['search'] = _searchCtrl.text;
-    if (_selectedType != null) filters['type'] = _selectedType;
-    if (_selectedLevel != null) filters['level'] = _selectedLevel;
-    
-    // ⚡ Évite de rebuild si les filtres sont identiques
+    final filters = Map<String, dynamic>.from(_filters);
+    if (_searchCtrl.text.trim().isNotEmpty) {
+      filters['search'] = _searchCtrl.text.trim();
+    } else {
+      filters.remove('search');
+    }
+    if (_selectedType != null) {
+      filters['type'] = _selectedType;
+    } else {
+      filters.remove('type');
+    }
+    if (_selectedLevel != null) {
+      filters['level'] = _selectedLevel;
+    } else if (_filters['level'] is String) {
+      filters.remove('level');
+    }
+
     if (_filters.toString() == filters.toString()) return;
-    
     setState(() => _filters = filters);
-    context.read<ScholarshipBloc>().add(LoadScholarshipsEvent(filters: filters, refresh: true));
+    context.read<ScholarshipBloc>().add(
+      LoadScholarshipsEvent(filters: filters, refresh: true),
+    );
+  }
+
+  Future<void> _openAdvancedFilters() async {
+    final result = await context.push<Map<String, dynamic>>(
+      '/filter',
+      extra: _filters,
+    );
+    if (!mounted || result == null) return;
+
+    setState(() {
+      _filters = Map<String, dynamic>.from(result);
+      _selectedType = result['type'] as String?;
+      final level = result['level'];
+      _selectedLevel = level is String
+          ? level
+          : level is List && level.length == 1
+              ? level.first.toString()
+              : null;
+    });
+
+    final filters = Map<String, dynamic>.from(_filters);
+    if (_searchCtrl.text.trim().isNotEmpty) {
+      filters['search'] = _searchCtrl.text.trim();
+    }
+    setState(() => _filters = filters);
+    context.read<ScholarshipBloc>().add(
+      LoadScholarshipsEvent(filters: filters, refresh: true),
+    );
   }
 
   void _clearFilters() {
@@ -81,13 +122,27 @@ class _ScholarshipListScreenState extends State<ScholarshipListScreen> {
 
   void _selectType(String? type) {
     if (_selectedType == type) return;
-    setState(() => _selectedType = type);
+    setState(() {
+      _selectedType = type;
+      if (type == null) {
+        _filters.remove('type');
+      } else {
+        _filters['type'] = type;
+      }
+    });
     _search();
   }
 
   void _selectLevel(String? level) {
     if (_selectedLevel == level) return;
-    setState(() => _selectedLevel = level);
+    setState(() {
+      _selectedLevel = level;
+      if (level == null) {
+        _filters.remove('level');
+      } else {
+        _filters['level'] = level;
+      }
+    });
     _search();
   }
 
@@ -105,20 +160,73 @@ class _ScholarshipListScreenState extends State<ScholarshipListScreen> {
           'Explorer les bourses',
           style: TextStyle(fontSize: AppTheme.fsHeadlineMd, fontWeight: FontWeight.w800, color: AppTheme.textPrimary),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Filtres avancés',
+            onPressed: _openAdvancedFilters,
+            icon: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                const Icon(Icons.tune_rounded, color: AppTheme.primary),
+                if (_filters.isNotEmpty)
+                  Positioned(
+                    top: -2,
+                    right: -3,
+                    child: Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                        color: AppTheme.accent,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 6),
+        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(60),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
             child: _SearchBar(
               controller: _searchCtrl,
               onSearch: _search,
-            ), // ⚡ Widget extrait
+            ),
           ),
         ),
       ),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Filter chips
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Trouvez la bourse qui vous correspond',
+                  style: TextStyle(
+                    color: AppTheme.textPrimary,
+                    fontSize: 17,
+                    height: 1.25,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.25,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Affinez votre recherche avec les filtres ci-dessous.',
+                  style: TextStyle(
+                    color: AppTheme.textSecondary,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Filtres accessibles sur une ligne horizontale
           _FilterBar(
             filters: _filters,
             selectedType: _selectedType,
@@ -398,10 +506,10 @@ class _ResultsList extends StatelessWidget {
               );
             },
             child: ListView.builder(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
               itemCount: state.scholarships.length,
               itemBuilder: (_, i) => Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(bottom: 14),
                 child: ScholarshipCard(
                   key: ValueKey(state.scholarships[i].id),
                   scholarship: state.scholarships[i],

@@ -13,7 +13,7 @@ class FeaturedCard extends StatelessWidget {
     return SizedBox(
       width: 286,
       child: Material(
-        color: const Color(0xFF172554),
+        color: AppTheme.primary,
         borderRadius: BorderRadius.circular(22),
         child: InkWell(
           onTap: () => context.push('/scholarships/${scholarship.id}'),
@@ -26,7 +26,7 @@ class FeaturedCard extends StatelessWidget {
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Color(0xFF172554), Color(0xFF245B79)],
+                colors: [Color(0xFF1B2FBE), Color(0xFF2B3DD4)],
               ),
             ),
             child: Stack(
@@ -51,7 +51,7 @@ class FeaturedCard extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF79E0D1),
+                            color: AppTheme.gold,
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(

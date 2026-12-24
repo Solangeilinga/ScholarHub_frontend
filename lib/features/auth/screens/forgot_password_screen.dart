@@ -53,7 +53,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   Future<void> _findQuestion() async {
     final email = _emailCtrl.text.trim();
-    if (!email.contains('@') || !email.contains('.')) {
+    final emailParts = email.split('@');
+    final validEmail = emailParts.length == 2 &&
+        emailParts.first.isNotEmpty &&
+        emailParts.last.contains('.') &&
+        !emailParts.last.startsWith('.') &&
+        !emailParts.last.endsWith('.') &&
+        !email.contains(' ');
+    if (!validEmail) {
       _showMessage('Veuillez entrer une adresse email valide.');
       return;
     }
@@ -62,7 +69,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     try {
       final response = await _apiClient.getRecoveryQuestion(email);
       if (!mounted) return;
-      setState(() => _question = response.data['question'] as String?);
+      final question = response.data['question'];
+      if (question is! String || question.trim().isEmpty) {
+        _showMessage('Aucune question de récupération disponible pour ce compte. Contactez le support.');
+        return;
+      }
+      setState(() => _question = question);
     } catch (error) {
       if (mounted) _showMessage(_errorMessage(error));
     } finally {
@@ -95,7 +107,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         password: _passwordCtrl.text,
       );
       if (!mounted) return;
-      _showMessage('Mot de passe réinitialisé. Vous pouvez vous connecter.');
+      final messenger = ScaffoldMessenger.of(context);
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Mot de passe réinitialisé. Vous pouvez vous connecter.'),
+          backgroundColor: AppTheme.primary,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
       context.go('/auth/login');
     } catch (error) {
       if (mounted) _showMessage(_errorMessage(error));
@@ -121,7 +140,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_rounded),
-          onPressed: () => context.go('/auth/login'),
+          onPressed: _loading ? null : () => context.go('/auth/login'),
         ),
         elevation: 0,
         backgroundColor: Colors.transparent,
@@ -151,7 +170,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               const SizedBox(height: 28),
               TextFormField(
                 controller: _emailCtrl,
-                enabled: _question == null,
+                enabled: _question == null && !_loading,
                 keyboardType: TextInputType.emailAddress,
                 decoration: const InputDecoration(
                   labelText: 'Adresse email',

@@ -123,7 +123,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 TextFormField(
                   controller: _nameCtrl,
                   decoration: const InputDecoration(labelText: 'Nom complet', prefixIcon: Icon(Icons.person_outlined)),
-                  validator: (v) => v!.length >= 2 ? null : 'Nom requis',
+                  validator: (v) => (v?.trim().length ?? 0) >= 2 && (v?.trim().length ?? 0) <= 100
+                      ? null
+                      : 'Le nom doit contenir entre 2 et 100 caractères',
                 ),
                 const SizedBox(height: 16),
 
@@ -131,7 +133,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   controller: _emailCtrl,
                   keyboardType: TextInputType.emailAddress,
                   decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.email_outlined)),
-                  validator: (v) => v!.contains('@') ? null : 'Email invalide',
+                  validator: (v) {
+                    final email = v?.trim() ?? '';
+                    final parts = email.split('@');
+                    final valid = parts.length == 2 &&
+                        parts.first.isNotEmpty &&
+                        parts.last.contains('.') &&
+                        !parts.last.startsWith('.') &&
+                        !parts.last.endsWith('.') &&
+                        !email.contains(' ');
+                    return valid ? null : 'Saisissez une adresse e-mail valide';
+                  },
                 ),
                 const SizedBox(height: 16),
 
@@ -146,7 +158,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                     ),
                   ),
-                  validator: (v) => v!.length >= 8 ? null : 'Minimum 8 caractères',
+                  validator: (v) {
+                    final password = v ?? '';
+                    if (password.length < 8 || password.length > 128) {
+                      return '8 à 128 caractères requis';
+                    }
+                    if (!password.contains(RegExp(r'[A-Z]')) ||
+                        !password.contains(RegExp(r'[a-z]')) ||
+                        !password.contains(RegExp(r'[0-9]'))) {
+                      return 'Ajoutez une majuscule, une minuscule et un chiffre';
+                    }
+                    return null;
+                  },
                 ),
                 const SizedBox(height: 16),
 
@@ -172,7 +195,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   decoration: const InputDecoration(
                     labelText: 'Votre réponse secrète',
                     prefixIcon: Icon(Icons.key_outlined),
-                    helperText: 'Retenez bien cette réponse : elle servira à récupérer votre compte.',
+                    helperText: 'Elle sera demandée en cas de mot de passe oublié. La réponse ne tient pas compte des majuscules.',
                   ),
                   validator: (value) => value == null || value.trim().length < 2
                       ? 'Réponse trop courte'
@@ -197,7 +220,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   children: [
                     Checkbox(
                       value: _acceptTerms,
-                      onChanged: (v) => setState(() => _acceptTerms = v!),
+                      onChanged: (v) => setState(() => _acceptTerms = v ?? false),
                       activeColor: AppTheme.primary,
                     ),
                     Expanded(

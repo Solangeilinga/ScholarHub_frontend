@@ -333,14 +333,14 @@ class _DiscoveryHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 246,
+      height: 232,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(28),
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF10234D), Color(0xFF1B4380), Color(0xFF176E83)],
+          colors: [Color(0xFF1B2FBE), Color(0xFF2B3DD4), Color(0xFF4055D8)],
         ),
         boxShadow: const [
           BoxShadow(
@@ -385,7 +385,7 @@ class _DiscoveryHero extends StatelessWidget {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.explore_rounded, color: Color(0xFF7CE3D5), size: 14),
+                      Icon(Icons.explore_rounded, color: Color(0xFFFFD700), size: 14),
                       SizedBox(width: 6),
                       Text('VOTRE AVENIR, SANS FRONTIÈRES',
                           style: TextStyle(
@@ -422,8 +422,8 @@ class _DiscoveryHero extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: () => context.go('/explore'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF79E0D1),
-                      foregroundColor: const Color(0xFF10234D),
+                      backgroundColor: Colors.white,
+                      foregroundColor: const Color(0xFF1B2FBE),
                       minimumSize: Size.zero,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       elevation: 0,
@@ -471,7 +471,7 @@ class _SectionHeading extends StatelessWidget {
               children: [
                 Text(eyebrow,
                     style: const TextStyle(
-                      color: Color(0xFF168F8A),
+                      color: AppTheme.primary,
                       fontSize: 9,
                       letterSpacing: 1.5,
                       fontWeight: FontWeight.w800,

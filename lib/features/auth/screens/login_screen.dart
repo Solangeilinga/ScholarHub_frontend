@@ -99,9 +99,21 @@ class _LoginScreenState extends State<LoginScreen> {
                   TextFormField(
                     controller: _emailCtrl,
                     keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(hintText: 'Email'),
-                    validator: (v) =>
-                        v!.contains('@') ? null : 'Email invalide',
+                    decoration: const InputDecoration(
+                      labelText: 'Adresse e-mail',
+                      prefixIcon: Icon(Icons.email_outlined),
+                    ),
+                    validator: (v) {
+                      final email = v?.trim() ?? '';
+                      final parts = email.split('@');
+                      final valid = parts.length == 2 &&
+                          parts.first.isNotEmpty &&
+                          parts.last.contains('.') &&
+                          !parts.last.startsWith('.') &&
+                          !parts.last.endsWith('.') &&
+                          !email.contains(' ');
+                      return valid ? null : 'Saisissez une adresse e-mail valide';
+                    },
                   ),
                   const SizedBox(height: 14),
 
@@ -110,7 +122,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     controller: _passwordCtrl,
                     obscureText: _obscurePassword,
                     decoration: InputDecoration(
-                      hintText: 'Password',
+                      labelText: 'Mot de passe',
+                      prefixIcon: const Icon(Icons.lock_outline),
                       suffixIcon: IconButton(
                         icon: Icon(
                           _obscurePassword
@@ -124,7 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                     validator: (v) =>
-                        v!.length >= 8 ? null : 'Minimum 8 caractères',
+                        (v?.isNotEmpty ?? false) ? null : 'Saisissez votre mot de passe',
                   ),
                   const SizedBox(height: 8),
 
@@ -177,7 +190,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     onTap: () => context.go('/auth/register'),
                     child: RichText(
                       text: const TextSpan(
-                        text: "Pas encore de compte? ",
+                        text: "Pas encore de compte ? ",
                         style: TextStyle(
                             color: AppTheme.textSecondary,
                             fontSize: AppTheme.fsBodyMd),
