@@ -135,7 +135,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.email_outlined)),
                   validator: (v) {
                     final email = v?.trim() ?? '';
-                    return RegExp(r'^[^\\s@]+@[^\\s@]+\\.[^\\s@]+
+                    return RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+
                 ),
                 const SizedBox(height: 16),
 
