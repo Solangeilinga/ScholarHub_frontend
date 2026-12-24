@@ -123,7 +123,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 TextFormField(
                   controller: _nameCtrl,
                   decoration: const InputDecoration(labelText: 'Nom complet', prefixIcon: Icon(Icons.person_outlined)),
-                  validator: (v) => v!.length >= 2 ? null : 'Nom requis',
+                  validator: (v) => (v?.trim().length ?? 0) >= 2 && (v?.trim().length ?? 0) <= 100
+                      ? null
+                      : 'Le nom doit contenir entre 2 et 100 caractères',
                 ),
                 const SizedBox(height: 16),
 
@@ -131,7 +133,130 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   controller: _emailCtrl,
                   keyboardType: TextInputType.emailAddress,
                   decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.email_outlined)),
-                  validator: (v) => v!.contains('@') ? null : 'Email invalide',
+                  validator: (v) {
+                    final email = v?.trim() ?? '';
+                    return RegExp(r'^[^\\s@]+@[^\\s@]+\\.[^\\s@]+
+                ),
+                const SizedBox(height: 16),
+
+                TextFormField(
+                  controller: _passwordCtrl,
+                  obscureText: _obscurePassword,
+                  decoration: InputDecoration(
+                    labelText: 'Mot de passe',
+                    prefixIcon: const Icon(Icons.lock_outlined),
+                    suffixIcon: IconButton(
+                      icon: Icon(_obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                      onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                    ),
+                  ),
+                  validator: (v) {
+                    final password = v ?? '';
+                    if (password.length < 8 || password.length > 128) {
+                      return '8 à 128 caractères requis';
+                    }
+                    if (!password.contains(RegExp(r'[A-Z]')) ||
+                        !password.contains(RegExp(r'[a-z]')) ||
+                        !password.contains(RegExp(r'[0-9]'))) {
+                      return 'Ajoutez une majuscule, une minuscule et un chiffre';
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 16),
+
+                DropdownButtonFormField<String>(
+                  value: _selectedRecoveryQuestion,
+                  isExpanded: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Question secrète',
+                    prefixIcon: Icon(Icons.help_outline_rounded),
+                  ),
+                  items: _recoveryQuestions.map((question) => DropdownMenuItem(
+                    value: question,
+                    child: Text(question, overflow: TextOverflow.ellipsis),
+                  )).toList(),
+                  onChanged: (value) => setState(() => _selectedRecoveryQuestion = value),
+                  validator: (value) => value == null ? 'Choisissez une question secrète' : null,
+                ),
+                const SizedBox(height: 16),
+
+                TextFormField(
+                  controller: _recoveryAnswerCtrl,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: const InputDecoration(
+                    labelText: 'Votre réponse secrète',
+                    prefixIcon: Icon(Icons.key_outlined),
+                    helperText: 'Elle sera demandée en cas de mot de passe oublié. La réponse ne tient pas compte des majuscules.',
+                  ),
+                  validator: (value) => value == null || value.trim().length < 2
+                      ? 'Réponse trop courte'
+                      : null,
+                ),
+                const SizedBox(height: 16),
+
+                // CORRECTION: Utiliser africanCountries du fichier partagé
+                DropdownButtonFormField<String>(
+                  value: _selectedCountry,
+                  hint: const Text('Sélectionner votre pays'),
+                  decoration: const InputDecoration(prefixIcon: Icon(Icons.flag_outlined)),
+                  items: africanCountries.map((country) => DropdownMenuItem(
+                    value: country.code,
+                    child: Text(country.displayName), // Utilise displayName avec drapeau
+                  )).toList(),
+                  onChanged: (v) => setState(() => _selectedCountry = v),
+                ),
+                const SizedBox(height: 24),
+
+                Row(
+                  children: [
+                    Checkbox(
+                      value: _acceptTerms,
+                      onChanged: (v) => setState(() => _acceptTerms = v ?? false),
+                      activeColor: AppTheme.primary,
+                    ),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => setState(() => _acceptTerms = !_acceptTerms),
+                        child: const Text('J\'accepte les conditions d\'utilisation et la politique de confidentialité'),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+
+                BlocBuilder<AuthBloc, AuthState>(
+                  builder: (context, state) => SizedBox(
+                    width: double.infinity,
+                    height: 54,
+                    child: ElevatedButton(
+                      onPressed: state is AuthLoadingState ? null : _submit,
+                      child: state is AuthLoadingState
+                          ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                          : const Text('Créer mon compte'),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                Center(
+                  child: TextButton(
+                    onPressed: _goToLogin,
+                    child: const Text('Déjà un compte ? Se connecter'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+).hasMatch(email)
+                        ? null
+                        : 'Saisissez une adresse e-mail valide';
+                  },
                 ),
                 const SizedBox(height: 16),
 
