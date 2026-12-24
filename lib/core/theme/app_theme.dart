@@ -18,21 +18,21 @@ class AppTheme {
   static const double fsBadgeXs = 8;
 
   // Couleurs principales — inspirées de l'image
-  static const Color primary = Color(0xFF1B2FBE); // Bleu foncé boutons/accents
+  static const Color primary = Color(0xFF172554); // Midnight navy
   static const Color primaryLight =
-      Color(0xFF2B3DD4); // Bleu légèrement plus clair
+      Color(0xFF2847A8); // Bleu légèrement plus clair
   // couleur secondaire plus grisée pour éléments moins importants
-  static const Color secondary = Color(0xFF4E536F); // Gris-bleu plus contrasté
-  static const Color accent = Color(0xFFFF6B6B); // Rouge (alertes, erreurs)
-  static const Color background = Color(0xFFEEF1FB); // Fond légèrement bleuté
+  static const Color secondary = Color(0xFF52617A); // Slate
+  static const Color accent = Color(0xFFFF8066); // Warm coral
+  static const Color background = Color(0xFFF5F7FB); // Soft cool canvas
   static const Color surface = Color(0xFFFFFFFF); // Blanc pur (cartes, inputs)
-  static const Color surfaceVariant = Color(0xFFE7EBFA); // Fond secondaire
+  static const Color surfaceVariant = Color(0xFFEAF0F8); // Soft surface
   static const Color textPrimary =
       Color(0xFF0D0E2E); // Texte principal très foncé
   static const Color textSecondary =
       Color(0xFF373B57); // Texte secondaire renforcé
-  static const Color border = Color(0xFFD7DDED); // Bordures plus visibles
-  static const Color gold = Color(0xFFFFD700); // Badge AI
+  static const Color border = Color(0xFFE3E9F2); // Quiet borders
+  static const Color gold = Color(0xFFF4B544); // Warm highlight
 
   // Dark mode
   static const Color darkBackground = Color(0xFF080A1E);
