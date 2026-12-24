@@ -100,14 +100,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         password: _passwordCtrl.text,
       );
       if (!mounted) return;
-      context.go('/auth/login');
-      ScaffoldMessenger.of(context).showSnackBar(
+      final messenger = ScaffoldMessenger.of(context);
+      messenger.showSnackBar(
         const SnackBar(
           content: Text('Mot de passe réinitialisé. Vous pouvez vous connecter.'),
           backgroundColor: AppTheme.primary,
           behavior: SnackBarBehavior.floating,
         ),
       );
+      context.go('/auth/login');
     } catch (error) {
       if (mounted) _showMessage(_errorMessage(error));
     } finally {
