@@ -73,6 +73,13 @@ class _FilterScreenState extends State<FilterScreen> {
     }
   }
 
+  int get _activeFilterCount =>
+      (_type != null ? 1 : 0) +
+      _levels.length +
+      _countries.length +
+      (_language != null ? 1 : 0) +
+      (_deadlineDays != null ? 1 : 0);
+
   Map<String, dynamic> get _activeFilters {
     final f = <String, dynamic>{};
     if (_type != null) f['type'] = _type;
@@ -166,7 +173,7 @@ class _FilterScreenState extends State<FilterScreen> {
                           label: Text(country.name),
                           selected: _countries.contains(country.code),
                           onSelected: (_) => _toggleCountry(country.code),
-                          selectedColor: Colors.teal.withValues(alpha: 0.15),
+                          selectedColor: AppTheme.primary.withValues(alpha: 0.15),
                           avatar: Text(country.flag),
                         ))
                     .toList()),
@@ -180,7 +187,7 @@ class _FilterScreenState extends State<FilterScreen> {
                           selected: _language == lang.code,
                           onSelected: (v) =>
                               setState(() => _language = v ? lang.code : null),
-                          selectedColor: Colors.orange.withValues(alpha: 0.15),
+                          selectedColor: AppTheme.gold.withValues(alpha: 0.22),
                         ))
                     .toList()),
 
@@ -211,7 +218,7 @@ class _FilterScreenState extends State<FilterScreen> {
         ),
         child: ElevatedButton(
           onPressed: () => context.pop(_activeFilters),
-          child: Text('Appliquer les filtres (${_activeFilters.length})'),
+          child: Text('Appliquer les filtres ($_activeFilterCount)'),
         ),
       ),
     );
