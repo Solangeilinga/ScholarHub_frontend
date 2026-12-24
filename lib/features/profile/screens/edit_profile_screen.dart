@@ -114,6 +114,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         recoveryQuestion: _recoveryQuestion!,
         recoveryAnswer: _recoveryAnswerCtrl.text.trim(),
       );
+      if (!mounted) return;
       _recoveryAnswerCtrl.clear();
       context.read<AuthBloc>().add(AuthCheckEvent());
       if (mounted) {
@@ -190,6 +191,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       }
 
       // Refresh auth
+      if (!mounted) return;
       context.read<AuthBloc>().add(AuthCheckEvent());
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
