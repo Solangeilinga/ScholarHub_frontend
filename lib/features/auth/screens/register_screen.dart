@@ -135,7 +135,15 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   decoration: const InputDecoration(labelText: 'Email', prefixIcon: Icon(Icons.email_outlined)),
                   validator: (v) {
                     final email = v?.trim() ?? '';
-                    return RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+
+                    final parts = email.split('@');
+                    final valid = parts.length == 2 &&
+                        parts.first.isNotEmpty &&
+                        parts.last.contains('.') &&
+                        !parts.last.startsWith('.') &&
+                        !parts.last.endsWith('.') &&
+                        !email.contains(' ');
+                    return valid ? null : 'Saisissez une adresse e-mail valide';
+                  },
                 ),
                 const SizedBox(height: 16),
 
