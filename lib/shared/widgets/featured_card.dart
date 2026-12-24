@@ -10,142 +10,152 @@ class FeaturedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => context.push('/scholarships/${scholarship.id}'),
-      child: Container(
-        width: 260,
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: AppTheme.surface,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: AppTheme.border, width: 1.5),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.04),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
+    return SizedBox(
+      width: 286,
+      child: Material(
+        color: const Color(0xFF172554),
+        borderRadius: BorderRadius.circular(22),
+        child: InkWell(
+          onTap: () => context.push('/scholarships/${scholarship.id}'),
+          borderRadius: BorderRadius.circular(22),
+          child: Container(
+            padding: const EdgeInsets.all(18),
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(22),
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF172554), Color(0xFF245B79)],
+              ),
             ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Stack(
               children: [
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: AppTheme.primary.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    scholarship.typeLabel,
-                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                        color: AppTheme.primary, fontWeight: FontWeight.w600),
-                  ),
-                ),
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: AppTheme.gold.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Icon(Icons.star_rounded,
-                      color: AppTheme.gold, size: 16),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-
-            // Provider avec logo (CORRIGÉ - identique à ScholarshipCard)
-            Row(
-              children: [
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: AppTheme.primary.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(8),
-                    image: scholarship.providerLogo != null
-                        ? DecorationImage(
-                            image: NetworkImage(scholarship.providerLogo!),
-                            fit: BoxFit.cover,
-                          )
-                        : null,
-                  ),
-                  child: scholarship.providerLogo == null
-                      ? const Icon(Icons.school_rounded,
-                          color: AppTheme.primary, size: 18)
-                      : null,
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    scholarship.provider,
-                    style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                        color: AppTheme.textSecondary,
-                        fontWeight: FontWeight.w500),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                Positioned(
+                  right: -48,
+                  top: -55,
+                  child: Container(
+                    width: 150,
+                    height: 150,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white.withValues(alpha: .08), width: 24),
+                    ),
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 10),
-
-            // Title
-            Text(
-              scholarship.title,
-              style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                  color: AppTheme.textPrimary,
-                  fontWeight: FontWeight.w700,
-                  height: 1.3),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-
-            const Spacer(),
-            const Divider(color: AppTheme.border, height: 24),
-
-            // Footer
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Deadline',
-                        style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                            color: AppTheme.textSecondary,
-                            fontWeight: FontWeight.w500)),
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF79E0D1),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            scholarship.typeLabel.toUpperCase(),
+                            style: const TextStyle(
+                              color: Color(0xFF10234D),
+                              fontSize: 9,
+                              letterSpacing: .6,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ),
+                        const Spacer(),
+                        const Icon(Icons.auto_awesome_rounded,
+                            color: Color(0xFF9AE9DE), size: 19),
+                      ],
+                    ),
+                    const SizedBox(height: 17),
+                    Row(
+                      children: [
+                        Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: .15),
+                            borderRadius: BorderRadius.circular(10),
+                            image: scholarship.providerLogo != null
+                                ? DecorationImage(
+                                    image: NetworkImage(scholarship.providerLogo!),
+                                    fit: BoxFit.cover,
+                                  )
+                                : null,
+                          ),
+                          child: scholarship.providerLogo == null
+                              ? const Icon(Icons.account_balance_rounded,
+                                  color: Colors.white, size: 18)
+                              : null,
+                        ),
+                        const SizedBox(width: 9),
+                        Expanded(
+                          child: Text(
+                            scholarship.provider,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(0xFFD7E7F3),
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 11),
                     Text(
-                      scholarship.deadline != null ? formatDateFr(scholarship.deadline!) : 'Non communiquée',
-                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                          color: AppTheme.textPrimary,
-                          fontWeight: FontWeight.w700),
+                      scholarship.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 17,
+                        height: 1.2,
+                        letterSpacing: -.3,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const Spacer(),
+                    Container(height: 1, color: Colors.white.withValues(alpha: .16)),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        const Icon(Icons.event_outlined,
+                            color: Color(0xFF9AE9DE), size: 15),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            scholarship.deadline != null
+                                ? formatDateFr(scholarship.deadline!)
+                                : 'Date non communiquée',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Color(0xFFD7E7F3),
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                        if (scholarship.amount != null)
+                          Text(
+                            scholarship.amountFormatted,
+                            style: const TextStyle(
+                              color: Color(0xFF9AE9DE),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                      ],
                     ),
                   ],
                 ),
-                if (scholarship.amount != null)
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: AppTheme.primary,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      scholarship.amountFormatted,
-                      style: Theme.of(context).textTheme.bodySmall!.copyWith(
-                          color: Colors.white, fontWeight: FontWeight.w700),
-                    ),
-                  ),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );
