@@ -66,7 +66,7 @@ class _ScholarshipListScreenState extends State<ScholarshipListScreen> {
     }
     if (_selectedType != null) {
       filters['type'] = _selectedType;
-    } else if (_filters['type'] == null) {
+    } else {
       filters.remove('type');
     }
     if (_selectedLevel != null) {
@@ -122,13 +122,27 @@ class _ScholarshipListScreenState extends State<ScholarshipListScreen> {
 
   void _selectType(String? type) {
     if (_selectedType == type) return;
-    setState(() => _selectedType = type);
+    setState(() {
+      _selectedType = type;
+      if (type == null) {
+        _filters.remove('type');
+      } else {
+        _filters['type'] = type;
+      }
+    });
     _search();
   }
 
   void _selectLevel(String? level) {
     if (_selectedLevel == level) return;
-    setState(() => _selectedLevel = level);
+    setState(() {
+      _selectedLevel = level;
+      if (level == null) {
+        _filters.remove('level');
+      } else {
+        _filters['level'] = level;
+      }
+    });
     _search();
   }
 
