@@ -432,7 +432,7 @@ class _ScholarshipDetailScreenState extends State<ScholarshipDetailScreen>
             // Bouton postuler
             Expanded(
               child: ElevatedButton.icon(
-                onPressed: () async {
+                onPressed: s.link.trim().isEmpty ? null : () async {
                   final rawLink = s.link.trim();
                   final urlString =
                       rawLink.contains('://') ? rawLink : 'https://$rawLink';
@@ -478,7 +478,7 @@ class _ScholarshipDetailScreenState extends State<ScholarshipDetailScreen>
                   }
                 },
                 icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                label: const Text('Postuler'),
+                label: Text(s.link.trim().isEmpty ? 'Lien non communiqué' : 'Postuler'),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(
