@@ -6,6 +6,7 @@ import '../../features/scholarships/models/scholarship_model.dart';
 import '../../features/scholarships/bloc/scholarship_bloc.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/display_formatters.dart';
+import 'provider_logo_mark.dart';
 
 class ScholarshipCard extends StatefulWidget {
   final Scholarship scholarship;
@@ -141,18 +142,10 @@ class _ProviderMark extends StatelessWidget {
   const _ProviderMark({required this.scholarship});
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: 54, height: 54,
-    decoration: BoxDecoration(
-      color: AppTheme.surfaceVariant,
-      borderRadius: BorderRadius.circular(17),
-      border: Border.all(color: AppTheme.border.withValues(alpha: .7)),
-      boxShadow: const [BoxShadow(color: Color(0x101B2FBE), blurRadius: 10, offset: Offset(0, 4))],
-      image: scholarship.providerLogo != null
-        ? DecorationImage(image: NetworkImage(scholarship.providerLogo!), fit: BoxFit.cover) : null,
-    ),
-    child: scholarship.providerLogo == null
-      ? const Icon(Icons.account_balance_rounded, color: AppTheme.primary, size: 25) : null,
+  Widget build(BuildContext context) => ProviderLogoMark(
+    provider: scholarship.provider,
+    imageUrl: scholarship.providerLogo,
+    size: 54,
   );
 }
 
