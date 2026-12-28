@@ -303,12 +303,12 @@ class _SavedScholarshipCardState extends State<_SavedScholarshipCard>
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
-                colors: [Colors.white, Color(0xFFF8FAFF)],
+                colors: [Colors.white, AppTheme.background],
               ),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: AppTheme.border.withValues(alpha: 0.85)),
               boxShadow: const [
-                BoxShadow(color: Color(0x10101B55), blurRadius: 18, offset: Offset(0, 6)),
+                BoxShadow(color: Color(0x101B2FBE), blurRadius: 18, offset: Offset(0, 6)),
               ],
             ),
             child: Column(
