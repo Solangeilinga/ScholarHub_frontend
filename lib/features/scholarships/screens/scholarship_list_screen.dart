@@ -100,10 +100,15 @@ class _ScholarshipListScreenState extends State<ScholarshipListScreen> {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
-        toolbarHeight: 68,
-        title: const Text(
-          'Explorer les bourses',
-          style: TextStyle(fontSize: AppTheme.fsHeadlineMd, fontWeight: FontWeight.w800, color: AppTheme.textPrimary),
+        toolbarHeight: 78,
+        title: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('Explorer', style: TextStyle(fontSize: 23, height: 1.1, fontWeight: FontWeight.w900, color: AppTheme.textPrimary, letterSpacing: -.5)),
+            SizedBox(height: 4),
+            Text('Trouvez la prochaine opportunité', style: TextStyle(fontSize: 11, color: AppTheme.secondary, fontWeight: FontWeight.w600)),
+          ],
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(60),
@@ -401,7 +406,7 @@ class _ResultsList extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               itemCount: state.scholarships.length,
               itemBuilder: (_, i) => Padding(
-                padding: const EdgeInsets.only(bottom: 8),
+                padding: const EdgeInsets.only(bottom: 13),
                 child: ScholarshipCard(
                   key: ValueKey(state.scholarships[i].id),
                   scholarship: state.scholarships[i],
