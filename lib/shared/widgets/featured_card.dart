@@ -40,9 +40,9 @@ class _FeaturedCardState extends State<FeaturedCard> {
                 borderRadius: BorderRadius.circular(25),
                 gradient: const LinearGradient(
                   begin: Alignment.topLeft, end: Alignment.bottomRight,
-                  colors: [Color(0xFF172554), Color(0xFF203C70)],
+                  colors: [AppTheme.primary, AppTheme.primaryLight],
                 ),
-                boxShadow: const [BoxShadow(color: Color(0x33172554), blurRadius: 22, offset: Offset(0, 10))],
+                boxShadow: const [BoxShadow(color: Color(0x331B2FBE), blurRadius: 22, offset: Offset(0, 10))],
               ),
               child: Stack(
                 children: [
@@ -64,7 +64,7 @@ class _FeaturedCardState extends State<FeaturedCard> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                           decoration: BoxDecoration(color: AppTheme.gold, borderRadius: BorderRadius.circular(30),
-                            boxShadow: const [BoxShadow(color: Color(0x334D3A16), blurRadius: 10, offset: Offset(0, 4))]),
+                            boxShadow: const [BoxShadow(color: Color(0x33FFD700), blurRadius: 10, offset: Offset(0, 4))]),
                           child: Text(scholarship.typeLabel.toUpperCase(),
                             style: const TextStyle(color: AppTheme.primary, fontSize: 9,
                               letterSpacing: .65, fontWeight: FontWeight.w900)),
@@ -86,7 +86,7 @@ class _FeaturedCardState extends State<FeaturedCard> {
                         ),
                         const SizedBox(width: 10),
                         Expanded(child: Text(scholarship.provider, maxLines: 1, overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: Color(0xFFD8E1F0), fontSize: 11, fontWeight: FontWeight.w700))),
+                          style: const TextStyle(color: AppTheme.surfaceVariant, fontSize: 11, fontWeight: FontWeight.w700))),
                       ]),
                       const SizedBox(height: 12),
                       Text(scholarship.title, maxLines: 2, overflow: TextOverflow.ellipsis,
@@ -101,7 +101,7 @@ class _FeaturedCardState extends State<FeaturedCard> {
                         Expanded(child: Text(
                           scholarship.deadline != null ? formatDateFr(scholarship.deadline!) : 'Date non communiquée',
                           maxLines: 1, overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(color: Color(0xFFD8E1F0), fontSize: 10, fontWeight: FontWeight.w700))),
+                          style: const TextStyle(color: AppTheme.surfaceVariant, fontSize: 10, fontWeight: FontWeight.w700))),
                         if (scholarship.amount != null)
                           Text(scholarship.amountFormatted, style: const TextStyle(color: AppTheme.gold,
                             fontSize: 12, fontWeight: FontWeight.w900)),
