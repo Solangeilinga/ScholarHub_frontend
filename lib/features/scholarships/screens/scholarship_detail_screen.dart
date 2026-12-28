@@ -129,9 +129,9 @@ class _ScholarshipDetailScreenState extends State<ScholarshipDetailScreen>
                         gradient: LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [Colors.white, Color(0xFFF1F4FF)],
+                          colors: [AppTheme.surface, AppTheme.surfaceVariant],
                         ),
-                        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+                        borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),\n                        boxShadow: [BoxShadow(color: AppTheme.primary.withValues(alpha: .045), blurRadius: 24, offset: Offset(0, 10))],
                       ),
                       padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
                       child: Column(
