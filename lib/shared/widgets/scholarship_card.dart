@@ -45,7 +45,7 @@ class _ScholarshipCardState extends State<ScholarshipCard> {
               borderRadius: BorderRadius.circular(24),
               border: Border.all(color: AppTheme.border.withValues(alpha: .85)),
               boxShadow: const [
-                BoxShadow(color: Color(0x0B172554), blurRadius: 22, offset: Offset(0, 9)),
+                BoxShadow(color: Color(0x0B1B2FBE), blurRadius: 22, offset: Offset(0, 9)),
               ],
             ),
             child: Column(
@@ -111,7 +111,7 @@ class _ScholarshipCardState extends State<ScholarshipCard> {
                         padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
                         decoration: BoxDecoration(color: AppTheme.primary,
                           borderRadius: BorderRadius.circular(12),
-                          boxShadow: const [BoxShadow(color: Color(0x22172554), blurRadius: 9, offset: Offset(0, 4))]),
+                          boxShadow: const [BoxShadow(color: Color(0x221B2FBE), blurRadius: 9, offset: Offset(0, 4))]),
                         child: Text(scholarship.amountFormatted, maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800)),
@@ -147,7 +147,7 @@ class _ProviderMark extends StatelessWidget {
       color: AppTheme.surfaceVariant,
       borderRadius: BorderRadius.circular(17),
       border: Border.all(color: AppTheme.border.withValues(alpha: .7)),
-      boxShadow: const [BoxShadow(color: Color(0x10172554), blurRadius: 10, offset: Offset(0, 4))],
+      boxShadow: const [BoxShadow(color: Color(0x101B2FBE), blurRadius: 10, offset: Offset(0, 4))],
       image: scholarship.providerLogo != null
         ? DecorationImage(image: NetworkImage(scholarship.providerLogo!), fit: BoxFit.cover) : null,
     ),
