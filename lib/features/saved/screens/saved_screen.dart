@@ -103,7 +103,7 @@ class _SavedScreenState extends State<SavedScreen> {
               surfaceTintColor: Colors.transparent,
               elevation: 0,
               pinned: true,
-              toolbarHeight: 72,
+              toolbarHeight: 86,
               flexibleSpace: const _AppBarContent(), // ⚡ Widget extrait
             ),
 
