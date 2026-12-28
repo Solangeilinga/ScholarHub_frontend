@@ -125,13 +125,20 @@ class _ScholarshipDetailScreenState extends State<ScholarshipDetailScreen>
                   children: [
                     // Header avec logo
                     Container(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
-                          colors: [Colors.white, Color(0xFFF1F4FF)],
+                          colors: [AppTheme.surface, AppTheme.surfaceVariant],
                         ),
-                        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+                        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(30)),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppTheme.primary.withValues(alpha: .045),
+                            blurRadius: 24,
+                            offset: const Offset(0, 10),
+                          ),
+                        ],
                       ),
                       padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
                       child: Column(
@@ -432,7 +439,7 @@ class _ScholarshipDetailScreenState extends State<ScholarshipDetailScreen>
             // Bouton postuler
             Expanded(
               child: ElevatedButton.icon(
-                onPressed: () async {
+                onPressed: s.link.trim().isEmpty ? null : () async {
                   final rawLink = s.link.trim();
                   final urlString =
                       rawLink.contains('://') ? rawLink : 'https://$rawLink';
@@ -478,7 +485,7 @@ class _ScholarshipDetailScreenState extends State<ScholarshipDetailScreen>
                   }
                 },
                 icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                label: const Text('Postuler'),
+                label: Text(s.link.trim().isEmpty ? 'Lien non communiqué' : 'Postuler'),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(

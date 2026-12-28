@@ -18,21 +18,21 @@ class AppTheme {
   static const double fsBadgeXs = 8;
 
   // Couleurs principales — inspirées de l'image
-  static const Color primary = Color(0xFF172554); // Midnight navy
+  static const Color primary = Color(0xFF1B2FBE); // Midnight navy
   static const Color primaryLight =
-      Color(0xFF2847A8); // Bleu légèrement plus clair
+      Color(0xFF2B3DD4); // Bleu légèrement plus clair
   // couleur secondaire plus grisée pour éléments moins importants
-  static const Color secondary = Color(0xFF52617A); // Slate
-  static const Color accent = Color(0xFFFF8066); // Warm coral
-  static const Color background = Color(0xFFF5F7FB); // Soft cool canvas
+  static const Color secondary = Color(0xFF4E536F); // Slate
+  static const Color accent = Color(0xFFFF6B6B); // Warm coral
+  static const Color background = Color(0xFFEEF1FB); // Soft cool canvas
   static const Color surface = Color(0xFFFFFFFF); // Blanc pur (cartes, inputs)
-  static const Color surfaceVariant = Color(0xFFEAF0F8); // Soft surface
+  static const Color surfaceVariant = Color(0xFFE7EBFA); // Soft surface
   static const Color textPrimary =
       Color(0xFF0D0E2E); // Texte principal très foncé
   static const Color textSecondary =
       Color(0xFF373B57); // Texte secondaire renforcé
-  static const Color border = Color(0xFFE3E9F2); // Quiet borders
-  static const Color gold = Color(0xFFF4B544); // Warm highlight
+  static const Color border = Color(0xFFD7DDED); // Quiet borders
+  static const Color gold = Color(0xFFFFD700); // Warm highlight
 
   // Dark mode
   static const Color darkBackground = Color(0xFF080A1E);
@@ -107,7 +107,7 @@ class AppTheme {
           foregroundColor: Colors.white,
           minimumSize: const Size(double.infinity, 54),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           elevation: 0,
           textStyle:
               GoogleFonts.dmSans(fontSize: fsBodyLg, fontWeight: FontWeight.w700),
@@ -121,7 +121,7 @@ class AppTheme {
           minimumSize: const Size(double.infinity, 54),
           side: const BorderSide(color: primary, width: 1.5),
           shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           textStyle:
               GoogleFonts.dmSans(fontSize: fsLabelLg, fontWeight: FontWeight.w600),
         ),
@@ -141,16 +141,16 @@ class AppTheme {
         filled: true,
         fillColor: surface,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           borderSide: const BorderSide(color: border),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: border, width: 1.5),
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: border, width: 1.2),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: primary, width: 2),
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: primary, width: 1.8),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -172,8 +172,8 @@ class AppTheme {
         elevation: 0,
         color: surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: border, width: 1.5),
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: border, width: 1),
         ),
       ),
 

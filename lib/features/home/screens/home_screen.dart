@@ -108,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         onTap: () => context.go('/profile'),
                         child: CircleAvatar(
                           radius: 17,
-                          backgroundColor: const Color(0xFFE5ECFA),
+                          backgroundColor: AppTheme.surfaceVariant,
                           child: Text(
                             userName.isEmpty ? 'S' : userName[0].toUpperCase(),
                             style: const TextStyle(
@@ -340,11 +340,11 @@ class _DiscoveryHero extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF10234D), Color(0xFF1B4380), Color(0xFF176E83)],
+          colors: [AppTheme.primary, AppTheme.primaryLight, AppTheme.primaryLight],
         ),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x26172F5F),
+            color: Color(0x261B2FBE),
             blurRadius: 26,
             offset: Offset(0, 13),
           ),
@@ -368,7 +368,7 @@ class _DiscoveryHero extends StatelessWidget {
             right: 18,
             bottom: -70,
             child: Icon(Icons.auto_awesome_rounded,
-                size: 190, color: Colors.white.withValues(alpha: .07)),
+                size: 190, color: AppTheme.gold.withValues(alpha: .10)),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(23, 24, 22, 22),
@@ -385,7 +385,7 @@ class _DiscoveryHero extends StatelessWidget {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.explore_rounded, color: Color(0xFF7CE3D5), size: 14),
+                      Icon(Icons.explore_rounded, color: AppTheme.gold, size: 14),
                       SizedBox(width: 6),
                       Text('VOTRE AVENIR, SANS FRONTIÈRES',
                           style: TextStyle(
@@ -414,7 +414,7 @@ class _DiscoveryHero extends StatelessWidget {
                 const Text(
                   'Trouvez des bourses qui correspondent à vos ambitions et à votre parcours.',
                   maxLines: 2,
-                  style: TextStyle(color: Color(0xFFD9E7F5), fontSize: 12, height: 1.45),
+                  style: TextStyle(color: AppTheme.surfaceVariant, fontSize: 12, height: 1.45),
                 ),
                 const Spacer(),
                 SizedBox(
@@ -422,8 +422,8 @@ class _DiscoveryHero extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: () => context.go('/explore'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF79E0D1),
-                      foregroundColor: const Color(0xFF10234D),
+                      backgroundColor: AppTheme.primaryLight,
+                      foregroundColor: AppTheme.primary,
                       minimumSize: Size.zero,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       elevation: 0,
@@ -471,7 +471,7 @@ class _SectionHeading extends StatelessWidget {
               children: [
                 Text(eyebrow,
                     style: const TextStyle(
-                      color: Color(0xFF168F8A),
+                      color: AppTheme.primaryLight,
                       fontSize: 9,
                       letterSpacing: 1.5,
                       fontWeight: FontWeight.w800,

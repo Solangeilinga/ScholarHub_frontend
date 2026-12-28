@@ -46,7 +46,7 @@ class _MainScreenState extends State<MainScreen> {
             border: Border.all(color: AppTheme.border.withValues(alpha: 0.8)),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x1A101B55),
+                color: Color(0x1A1B2FBE),
                 blurRadius: 24,
                 offset: Offset(0, 8),
               ),
@@ -109,24 +109,26 @@ class _TabItem extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Indicateur + icône
             AnimatedContainer(
-              duration: const Duration(milliseconds: 240),
-              curve: Curves.easeOutCubic,
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeOutBack,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 color: isSelected
-                    ? (isChat ? AppTheme.primary : AppTheme.primary.withValues(alpha: 0.12))
+                    ? (isChat ? AppTheme.primary : AppTheme.primary.withValues(alpha: 0.11))
                     : Colors.transparent,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(17),
+                boxShadow: isSelected && isChat
+                    ? const [BoxShadow(color: Color(0x261B2FBE), blurRadius: 13, offset: Offset(0, 5))]
+                    : null,
               ),
               child: Stack(
                 clipBehavior: Clip.none,
                 alignment: Alignment.center,
                 children: [
-                  // ⚡ Plus d'AnimatedSwitcher, simple condition
                   AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 180),
+                    duration: const Duration(milliseconds: 220),
+                    switchInCurve: Curves.easeOutBack,
                     transitionBuilder: (child, animation) => ScaleTransition(
                       scale: animation,
                       child: FadeTransition(opacity: animation, child: child),
@@ -140,33 +142,21 @@ class _TabItem extends StatelessWidget {
                       size: 22,
                     ),
                   ),
-                  
-                  // Badge AI
                   if (isChat && !isSelected)
-                    const Positioned(
-                      top: -8,
-                      right: -10,
-                      child: _AIBadge(), // ⚡ Widget extrait
-                    ),
-                  
-                  // Badge notifications (uniquement pour l'onglet notifications)
-                  if (tab.path == '/notifications')
-                    const _NotificationBadge(),
+                    const Positioned(top: -8, right: -10, child: _AIBadge()),
+                  if (tab.path == '/notifications') const _NotificationBadge(),
                 ],
               ),
             ),
-            const SizedBox(height: 3),
-            
-            // Label
-            Text(
-              tab.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+            const SizedBox(height: 4),
+            AnimatedDefaultTextStyle(
+              duration: const Duration(milliseconds: 180),
               style: TextStyle(
                 fontSize: AppTheme.fsNavLabel,
-                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
                 color: isSelected ? AppTheme.primary : AppTheme.textSecondary,
               ),
+              child: Text(tab.label, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
           ],
         ),
