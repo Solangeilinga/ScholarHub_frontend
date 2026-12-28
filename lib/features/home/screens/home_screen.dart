@@ -340,7 +340,7 @@ class _DiscoveryHero extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF10234D), Color(0xFF1B4380), Color(0xFF176E83)],
+          colors: [AppTheme.primary, Color(0xFF203B70), AppTheme.primaryLight],
         ),
         boxShadow: const [
           BoxShadow(
@@ -368,7 +368,7 @@ class _DiscoveryHero extends StatelessWidget {
             right: 18,
             bottom: -70,
             child: Icon(Icons.auto_awesome_rounded,
-                size: 190, color: Colors.white.withValues(alpha: .07)),
+                size: 190, color: AppTheme.gold.withValues(alpha: .10)),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(23, 24, 22, 22),
@@ -423,7 +423,7 @@ class _DiscoveryHero extends StatelessWidget {
                     onPressed: () => context.go('/explore'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF79E0D1),
-                      foregroundColor: const Color(0xFF10234D),
+                      foregroundColor: AppTheme.primary,
                       minimumSize: Size.zero,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       elevation: 0,
