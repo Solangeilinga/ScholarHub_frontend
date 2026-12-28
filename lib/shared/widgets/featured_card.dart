@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/scholarships/models/scholarship_model.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/display_formatters.dart';
+import 'provider_logo_mark.dart';
 
 class FeaturedCard extends StatefulWidget {
   final Scholarship scholarship;
@@ -74,15 +75,11 @@ class _FeaturedCardState extends State<FeaturedCard> {
                       ]),
                       const SizedBox(height: 18),
                       Row(children: [
-                        Container(
-                          width: 38, height: 38,
-                          decoration: BoxDecoration(color: Colors.white.withValues(alpha: .15),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.white.withValues(alpha: .16)),
-                            image: scholarship.providerLogo != null
-                              ? DecorationImage(image: NetworkImage(scholarship.providerLogo!), fit: BoxFit.cover) : null),
-                          child: scholarship.providerLogo == null
-                            ? const Icon(Icons.account_balance_rounded, color: Colors.white, size: 19) : null,
+                        ProviderLogoMark(
+                          provider: scholarship.provider,
+                          imageUrl: scholarship.providerLogo,
+                          size: 38,
+                          darkBackground: true,
                         ),
                         const SizedBox(width: 10),
                         Expanded(child: Text(scholarship.provider, maxLines: 1, overflow: TextOverflow.ellipsis,
