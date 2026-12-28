@@ -155,8 +155,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       const SizedBox(height: 4),
                       Text(email,
                           style: const TextStyle(
-                              color: AppTheme.surfaceVariant,
-                              fontSize: AppTheme.fsBodyMd)),
+                              color: Colors.white,
+                              fontSize: AppTheme.fsBodyMd,
+                              fontWeight: FontWeight.w500)),
                       const SizedBox(height: 12),
                       if (country.isNotEmpty || level.isNotEmpty)
                         Row(
@@ -179,9 +180,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           icon: const Icon(Icons.edit_rounded, size: 16),
                           label: const Text('Modifier le profil'),
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: AppTheme.primary,
-                            side: const BorderSide(
-                                color: AppTheme.border, width: 1.5),
+                            foregroundColor: Colors.white,
+                            backgroundColor: Colors.white.withValues(alpha: .14),
+                            side: BorderSide(
+                                color: Colors.white.withValues(alpha: .85), width: 1.3),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10)),
                           ),
