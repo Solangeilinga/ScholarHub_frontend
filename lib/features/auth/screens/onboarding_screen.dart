@@ -215,7 +215,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                             onPressed: _next,
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.white,
-                              foregroundColor: const Color(0xFF1B2FBE),
+                              foregroundColor: AppTheme.primary,
                               elevation: 0,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                             ),
@@ -249,7 +249,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                           child: RichText(
                             text: TextSpan(
                               style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.7),
+                                  color: Colors.white.withValues(alpha: 0.92),
                                   fontSize: AppTheme.fsBodyMd),
                               children: const [
                                 TextSpan(text: 'Déjà un compte ? '),
@@ -375,7 +375,7 @@ class _OnboardingPage extends StatelessWidget {
                         data.description,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.8),
+                          color: Colors.white.withValues(alpha: 0.94),
                           fontSize: AppTheme.fsBodyMd, // Réduit légèrement
                           height: 1.5,
                         ),
