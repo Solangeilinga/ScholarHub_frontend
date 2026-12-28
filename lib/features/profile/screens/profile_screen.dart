@@ -118,9 +118,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: [Color(0xFF1729A8), Color(0xFF4358E8), Color(0xFF6675F2)],
+                      colors: [AppTheme.primary, AppTheme.primaryLight, AppTheme.primary],
                     ),
-                    borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
+                    borderRadius: BorderRadius.vertical(bottom: Radius.circular(34)),
                   ),
                   padding: const EdgeInsets.fromLTRB(24, 60, 24, 30),
                   child: Column(
