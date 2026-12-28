@@ -108,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         onTap: () => context.go('/profile'),
                         child: CircleAvatar(
                           radius: 17,
-                          backgroundColor: const AppTheme.surfaceVariant,
+                          backgroundColor: AppTheme.surfaceVariant,
                           child: Text(
                             userName.isEmpty ? 'S' : userName[0].toUpperCase(),
                             style: const TextStyle(
@@ -422,7 +422,7 @@ class _DiscoveryHero extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: () => context.go('/explore'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const AppTheme.primaryLight,
+                      backgroundColor: AppTheme.primaryLight,
                       foregroundColor: AppTheme.primary,
                       minimumSize: Size.zero,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
