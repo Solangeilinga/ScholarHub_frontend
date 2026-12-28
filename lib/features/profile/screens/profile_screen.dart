@@ -133,7 +133,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           shape: BoxShape.circle,
                           border: Border.all(color: Colors.white.withValues(alpha: 0.55), width: 2),
                           boxShadow: const [
-                            BoxShadow(color: Color(0x33202A91), blurRadius: 20, offset: Offset(0, 8)),
+                            BoxShadow(color: Color(0x331B2FBE), blurRadius: 20, offset: Offset(0, 8)),
                           ],
                         ),
                         child: Center(
@@ -155,7 +155,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       const SizedBox(height: 4),
                       Text(email,
                           style: const TextStyle(
-                              color: Color(0xFFE8EBFF),
+                              color: AppTheme.surfaceVariant,
                               fontSize: AppTheme.fsBodyMd)),
                       const SizedBox(height: 12),
                       if (country.isNotEmpty || level.isNotEmpty)
