@@ -125,13 +125,20 @@ class _ScholarshipDetailScreenState extends State<ScholarshipDetailScreen>
                   children: [
                     // Header avec logo
                     Container(
-                      decoration: const BoxDecoration(
-                        gradient: LinearGradient(
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                           colors: [AppTheme.surface, AppTheme.surfaceVariant],
                         ),
-                        borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),\n                        boxShadow: [BoxShadow(color: AppTheme.primary.withValues(alpha: .045), blurRadius: 24, offset: Offset(0, 10))],
+                        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(30)),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppTheme.primary.withValues(alpha: .045),
+                            blurRadius: 24,
+                            offset: const Offset(0, 10),
+                          ),
+                        ],
                       ),
                       padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
                       child: Column(
