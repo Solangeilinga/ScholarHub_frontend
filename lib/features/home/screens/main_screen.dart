@@ -46,7 +46,7 @@ class _MainScreenState extends State<MainScreen> {
             border: Border.all(color: AppTheme.border.withValues(alpha: 0.8)),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x1A101B55),
+                color: Color(0x1A1B2FBE),
                 blurRadius: 24,
                 offset: Offset(0, 8),
               ),
@@ -119,7 +119,7 @@ class _TabItem extends StatelessWidget {
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(17),
                 boxShadow: isSelected && isChat
-                    ? const [BoxShadow(color: Color(0x26172554), blurRadius: 13, offset: Offset(0, 5))]
+                    ? const [BoxShadow(color: Color(0x261B2FBE), blurRadius: 13, offset: Offset(0, 5))]
                     : null,
               ),
               child: Stack(
