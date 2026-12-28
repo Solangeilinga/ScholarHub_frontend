@@ -422,7 +422,7 @@ class _DiscoveryHero extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: () => context.go('/explore'),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.primaryLight,
+                      backgroundColor: Colors.white,
                       foregroundColor: AppTheme.primary,
                       minimumSize: Size.zero,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
